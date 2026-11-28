@@ -1,0 +1,69 @@
+# =========================================================
+# FakeName - Konfiguration (config.yml)
+# Entwickelt von: lightrixx
+# =========================================================
+# Ordner: plugins/FakeName/
+# Hier stehen Prefix, Nametag-Schalter, Namensregeln und alle
+# Spieler-Nachrichten (messages.*).
+# Platzhalter: %spieler%, %fake%, %eingabe%, %min%, %max%, %anzahl%, %von%
+# MiniMessage-Format, Prefix wird automatisch vorangestellt.
+# Nur %fake% ist bereits eingefaerbt (grauer Stern, weisser Name),
+# alle anderen Platzhalter werden automatisch escapet, damit keine Tags
+# eingeschleust werden koennen.
+# Der '*' vor jedem Fake-Namen wird immer erzwungen und kann nicht
+# abgeschaltet werden, damit Fake-Namen sofort erkennbar bleiben.
+# Der echte Name bleibt fuer Befehle und TAB-Complete nutzbar
+# (z. B. /msg EchtName).
+# Nach Aenderungen: Server neustarten oder /fakename reload nutzen.
+# =========================================================
+
+# Prefix vor jeder Plugin-Nachricht.
+prefix: "<dark_gray>[<gold>FakeName<dark_gray>]"
+
+# true: Namensschild ueber dem Kopf und TAB-Eintrag werden per ProtocolLib
+# ebenfalls auf *FakeName umgeschrieben (Rang-Prefixe aus Scoreboard-Teams
+# bleiben dabei erhalten). Erfordert ProtocolLib auf dem Server; ohne
+# ProtocolLib bleibt der Schalter wirkungslos und Chat, TAB-Liste und
+# Nachrichten funktionieren weiter wie bisher.
+# Beta: Live-Test auf einem echten Server steht noch aus.
+nametag-spoof: true
+
+regeln:
+  # Erlaubte Fake-Namen: Buchstaben, Zahlen, Unterstrich.
+  # Laengen wie echte Minecraft-Namen (Standard 3-16, hart max. 16).
+  min-laenge: 3
+  max-laenge: 16
+  # true: Fake-Namen, die echten Online-Namen gleichen oder bereits
+  # als Fake-Name vergeben sind, werden abgelehnt.
+  kollisionsschutz: true
+  # true: Spieler mit dem Recht fakename.exempt koennen nur mit
+  # dem Recht fakename.override umbenannt werden.
+  exempt-schutz: true
+
+messages:
+  kein-recht: "<red>Dazu hast du keine Berechtigung."
+  fehler: "<red>Der Befehl ist fehlgeschlagen (Details in der Konsole)."
+  syntax: "<red>Verwendung: /fakename <Spieler> <FakeName> | /fakename list | /fakename info <Spieler> | /fakename reload"
+  syntax-unfake: "<red>Verwendung: /unfakename <Spieler>"
+  syntax-info: "<red>Verwendung: /fakename info <Spieler>"
+  nie-gesehen: "<red>Spieler '%spieler%' wurde nicht gefunden (nur bekannte Spieler moeglich)."
+  ungueltig-leer: "<red>Bitte einen Fake-Namen angeben (Buchstaben, Zahlen, _)."
+  ungueltig-kurz: "<red>'%eingabe%' ist zu kurz (mindestens %min% Zeichen)."
+  ungueltig-lang: "<red>'%eingabe%' ist zu lang (maximal %max% Zeichen)."
+  ungueltig-zeichen: "<red>'%eingabe%' enthaelt unerlaubte Zeichen (erlaubt: A-Z, a-z, 0-9, _)."
+  eigener-name: "<red>Der Fake-Name darf nicht dem echten Namen entsprechen."
+  kollision-echt: "<red>%fake% ist der echte Name eines anderen Spielers."
+  kollision-fake: "<red>%fake% wird bereits als Fake-Name verwendet."
+  exempt: "<red>%spieler% ist vor Umbenennung geschuetzt."
+  gesetzt: "<green>%spieler% heisst jetzt %fake% <gray>(echter Name bleibt fuer Befehle nutzbar)."
+  gesetzt-ziel: "<yellow>Dein angezeigter Name ist jetzt %fake%."
+  entfernt: "<green>Fake-Name von %spieler% entfernt."
+  entfernt-ziel: "<yellow>Dein angezeigter Name wurde zurueckgesetzt."
+  nichts-zu-entfernen: "<yellow>%spieler% hat keinen Fake-Namen."
+  liste-kopf: "<gold>Fake-Namen <gray>(%anzahl%):"
+  liste-eintrag: "<gray>\u2022 <white>%spieler% <gray>\u2192 %fake%"
+  liste-leer: "<gray>Keine Fake-Namen gesetzt."
+  info-mit: "<gold>%spieler% <gray>\u2192 %fake% <gray>(von %von%)"
+  info-ohne: "<gray>%spieler% hat keinen Fake-Namen."
+  reload-ok: "<green>FakeName-Konfiguration neu geladen."
+  hilfe: "<gold>FakeName Befehle:<newline><gray>\u2022 <white>/fakename <Spieler> <Name><gray> - Anzeigenamen setzen (wird als <white>*<Name><gray> gezeigt)<newline><gray>\u2022 <white>/unfakename <Spieler><gray> - zuruecksetzen<newline><gray>\u2022 <white>/fakename info <Spieler><gray> - Status zeigen<newline><gray>\u2022 <white>/fakename list<gray> - alle zeigen<newline><gray>\u2022 <white>/fakename reload<gray> - Konfiguration neu laden"
