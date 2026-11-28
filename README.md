@@ -29,6 +29,14 @@ Für eigene Namenswahl aktiviere `selbstbedienung.aktiv` und vergib `fakename.se
 
 Schreibänderungen werden vor dem Ersetzen gegen die Lesegrenze von 16 MiB für `fakenames.yml` geprüft. Eine zu große Änderung lässt den bisherigen Stand und seine Sicherung erhalten.
 
+## Updates
+
+`/fakename update check` prüft auf eine neue stabile Version; `status` zeigt den Stand. Mit `/fakename update apply confirm` wird die geprüfte JAR für den nächsten normalen Serverstart in Papers Update-Ordner gelegt. Die laufende JAR und die installierte Plattformvariante bleiben erhalten. Nötiges Recht: `fakename.update` (Standard: OP).
+
+Automatische Prüfungen und Update-Texte stehen in `config/updates.yml`. Diese Datei separat mit `/fakename update reload` neu laden. Der [Updateablauf im Handbuch](docs/index.html#/betrieb/plugin-updates) beschreibt Prüfung, Ordner und Fehlerfälle.
+
+Beim Start zeigt ein Banner in der Handbuchfarbe Pluginversion und Plattform.
+
 ## Nachlesen
 
 Das [Handbuch](https://thelightrixx.github.io/FakeName/) erklärt [Befehle](docs/index.html#/befehle), [Namensregeln und Schutzrechte](docs/index.html#/funktionsweise) sowie [Speicherung](docs/index.html#/speicher). Du kannst `docs/index.html` auch offline öffnen.

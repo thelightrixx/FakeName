@@ -10,6 +10,7 @@ import de.lightrixx.fakename.paket.NametagSpufer;
 import java.io.File;
 
 public final class FakeNamePlugin extends JavaPlugin {
+    private de.lightrixx.fakename.update.PluginUpdater updater;
 
     private static final Logger LOG = LoggerFactory.getLogger(FakeNamePlugin.class);
 
@@ -76,6 +77,7 @@ public final class FakeNamePlugin extends JavaPlugin {
             unfakename.setExecutor(befehl);
             unfakename.setTabCompleter(befehl);
         }
+        updater = de.lightrixx.fakename.update.PluginUpdater.starten(this, getFile().toPath(), "fakename", "fakename.update");
         registrierePlatzhalter(dienst);
         this.nametagSpufer = starteNametagSpoofing(konfig, dienst);
         for (Player online : getServer().getOnlinePlayers()) {
@@ -93,6 +95,7 @@ public final class FakeNamePlugin extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (updater != null) updater.beenden();
         if (auftraege != null) auftraege.close();
         try {
             if (service != null) {

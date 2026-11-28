@@ -1,0 +1,22 @@
+# Prüfen ist automatisch möglich. Heruntergeladen wird nur mit update apply confirm.
+aktiviert: true
+beim-start-pruefen: true
+intervall-minuten: 60
+# Es werden ausschließlich stabile Releases des eigenen GitHub-Repositories verwendet.
+# Diese Datei separat mit /fakename update reload neu laden.
+nachrichten:
+  prefix: '<dark_gray>[</dark_gray><#ac8bed>FakeName</#ac8bed><dark_gray>]</dark_gray> '
+  kein-recht: '<red>Dazu fehlt dir das Update-Recht.</red>'
+  status: '<gray>Stand: <state> · Installiert: <current> · Verfügbar: <available> · Vorbereitet: <staged></gray>'
+  hilfe: '<gray><command> update check|status|apply confirm|reload</gray>'
+  deaktiviert: '<yellow>Die Updatefunktion ist in config/updates.yml ausgeschaltet.</yellow>'
+  neu-geladen: '<green>Update-Einstellungen und Texte neu geladen.</green>'
+  reload-fehler: '<red>Die Update-Datei ist ungültig. Bisherige Werte gelten weiter; Einzelheiten stehen im Serverlog.</red>'
+  verfuegbar: '<green><version> ist verfügbar. Mit <command> update apply confirm für den nächsten Start vorbereiten.</green>'
+  aktuell: '<gray>Du verwendest die aktuelle stabile Version <version>.</gray>'
+  zuerst-pruefen: '<yellow>Bitte zuerst <command> update check ausführen. Ein Prüfergebnis gilt 15 Minuten.</yellow>'
+  ordner-deaktiviert: '<red>Papers Update-Ordner ist deaktiviert. In bukkit.yml einen eigenen Update-Ordner einrichten.</red>'
+  laedt: '<gray><version> wird heruntergeladen und geprüft.</gray>'
+  vorbereitet: '<green><version> liegt geprüft im Update-Ordner. Paper übernimmt es beim nächsten normalen Serverstart.</green>'
+  laeuft: '<yellow>Eine Update-Prüfung oder ein Download läuft bereits.</yellow>'
+  fehler: '<red>Das Update konnte nicht vorbereitet werden. Laufende JAR und vorhandene Update-Datei bleiben erhalten; Einzelheiten stehen im Serverlog.</red>'

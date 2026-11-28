@@ -548,8 +548,8 @@ details>div{padding:14px 18px 2px}
 :root[data-project="ServerMonitor"][data-theme="dark"]{--accent:#58d1df;--accent-ink:#88e1eb;--accent-soft:#102e33;--link:#88e1eb;--focus:#88e1eb;--chrome-active:#102e33}
 :root[data-project="SimplePlots"]{--accent:#187850;--accent-ink:#12613f;--accent-soft:#e8f5ee;--link:#12613f;--focus:#12613f}
 :root[data-project="SimplePlots"][data-theme="dark"]{--accent:#67d6a0;--accent-ink:#86e3b5;--accent-soft:#112a20;--link:#86e3b5;--focus:#86e3b5;--chrome-active:#112a20}
-:root[data-project="VcExtension"]{--accent:#b32a70;--accent-ink:#96205d;--accent-soft:#fce8f2;--link:#96205d;--focus:#96205d}
-:root[data-project="VcExtension"][data-theme="dark"]{--accent:#f68dbd;--accent-ink:#ffaed1;--accent-soft:#331a28;--link:#ffaed1;--focus:#ffaed1;--chrome-active:#331a28}
+:root[data-project="AdvancedSVC"]{--accent:#b32a70;--accent-ink:#96205d;--accent-soft:#fce8f2;--link:#96205d;--focus:#96205d}
+:root[data-project="AdvancedSVC"][data-theme="dark"]{--accent:#f68dbd;--accent-ink:#ffaed1;--accent-soft:#331a28;--link:#ffaed1;--focus:#ffaed1;--chrome-active:#331a28}
 </style>
 </head>
 <body>
@@ -611,12 +611,13 @@ details>div{padding:14px 18px 2px}
 
 <section class="page" data-id="befehle" data-title="Befehle" data-group="Nutzung">
 <h1>Befehle</h1><div class="command-tools" role="search" aria-label="Befehle filtern"><label for="commandFilter">Befehle filtern</label><div class="command-filter-row"><input id="commandFilter" type="search" placeholder="Name, Stichwort oder Version" autocomplete="off" spellcheck="false" aria-controls="commandIndex" aria-describedby="commandFilterHint"><button type="button" id="commandReset">Zurücksetzen</button></div><p id="commandFilterHint">Mehrere Wörter grenzen die Treffer ein.</p><p id="commandCount" role="status"></p></div><p id="commandEmpty" class="empty" hidden>Keine passenden Treffer. Filter zurücksetzen.</p>
-<div class="tbl"><table data-command-index id="commandIndex"><thead><tr><th>Befehl</th><th>Wirkung</th><th>Recht</th></tr></thead><tbody><tr><td><code>/fakename &lt;Spieler&gt; &lt;Name&gt; [Dauer]</code></td><td>Setzt den Anzeigenamen.</td><td><code>fakename.set</code></td></tr><tr><td><code>/fakename list</code></td><td>Zeigt aktive Fake-Namen, zehn pro Seite. Mit <code>list [Seite]</code> blättern.</td><td><code>fakename.list</code></td></tr><tr><td><code>/fakename info &lt;Spieler&gt;</code></td><td>Zeigt den Fake-Namen und wer ihn gesetzt hat.</td><td><code>fakename.list</code></td></tr><tr><td><code>/fakename reload</code></td><td>Lädt Einstellungen und Nachrichtentexte neu.</td><td><code>fakename.reload</code></td></tr><tr><td><code>/unfakename &lt;Spieler&gt;</code></td><td>Stellt die echte Namensanzeige wieder her.</td><td><code>fakename.clear</code></td></tr><tr><td><code>/fakename me &lt;Name&gt; [Dauer]</code></td><td>Eigenen Namen wählen; Selbstbedienung muss aktiviert sein.</td><td><code>fakename.self</code></td></tr><tr><td><code>/fakename me off</code></td><td>Eigene Anzeige zurücksetzen; der Änderungsabstand gilt ebenfalls.</td><td><code>fakename.self</code></td></tr><tr><td><code>/fakename history &lt;Spieler&gt;</code></td><td>Letzte zehn Änderungen dieses Spielers lesen.</td><td><code>fakename.history</code></td></tr><tr><td><code>/fakename version</code></td><td>Plugin-, Paper- und Java-Version.</td><td>öffentlich</td></tr><tr><td><code>/fakename diagnostics</code></td><td>Namen, Warteschlange und optionale Anbindungen prüfen.</td><td><code>fakename.diagnostics</code></td></tr></tbody></table></div>
+<div class="tbl"><table data-command-index id="commandIndex"><thead><tr><th>Befehl</th><th>Wirkung</th><th>Recht</th></tr></thead><tbody><tr><td><code>/fakename &lt;Spieler&gt; &lt;Name&gt; [Dauer]</code></td><td>Setzt den Anzeigenamen.</td><td><code>fakename.set</code></td></tr><tr><td><code>/fakename list</code></td><td>Zeigt aktive Fake-Namen, zehn pro Seite. Mit <code>list [Seite]</code> blättern.</td><td><code>fakename.list</code></td></tr><tr><td><code>/fakename info &lt;Spieler&gt;</code></td><td>Zeigt den Fake-Namen und wer ihn gesetzt hat.</td><td><code>fakename.list</code></td></tr><tr><td><code>/fakename reload</code></td><td>Lädt Einstellungen und Nachrichtentexte neu.</td><td><code>fakename.reload</code></td></tr><tr><td><code>/unfakename &lt;Spieler&gt;</code></td><td>Stellt die echte Namensanzeige wieder her.</td><td><code>fakename.clear</code></td></tr><tr><td><code>/fakename me &lt;Name&gt; [Dauer]</code></td><td>Eigenen Namen wählen; Selbstbedienung muss aktiviert sein.</td><td><code>fakename.self</code></td></tr><tr><td><code>/fakename me off</code></td><td>Eigene Anzeige zurücksetzen; der Änderungsabstand gilt ebenfalls.</td><td><code>fakename.self</code></td></tr><tr><td><code>/fakename history &lt;Spieler&gt;</code></td><td>Letzte zehn Änderungen dieses Spielers lesen.</td><td><code>fakename.history</code></td></tr><tr><td><code>/fakename version</code></td><td>Plugin-, Paper- und Java-Version.</td><td>öffentlich</td></tr><tr><td><code>/fakename diagnostics</code></td><td>Namen, Warteschlange und optionale Anbindungen prüfen.</td><td><code>fakename.diagnostics</code></td></tr><tr><td><code>/fakename update check|status|apply confirm|reload</code></td><td>Updates prüfen, ihren Stand anzeigen, bestätigt für den nächsten Start vorbereiten oder nur die Update-Einstellungen laden.</td><td><code>fakename.update</code></td></tr></tbody></table></div>
 </section>
 
 <section class="page" data-id="rechte" data-title="Permissions" data-group="Referenz">
 <h1>Permissions</h1>
 <p>Vergib die Rechte auf dem Paper-Server. <code>op</code> gilt für Operatoren, <code>true</code> für alle Spieler. Bei <code>false</code> musst du das Recht selbst vergeben.</p><div class="tbl"><table><thead><tr><th>Recht</th><th>Standard</th><th>Aufgabe</th></tr></thead><tbody><tr><td><code>fakename.set</code></td><td>op</td><td>Fake-Namen setzen.</td></tr><tr><td><code>fakename.clear</code></td><td>op</td><td>Fake-Namen entfernen.</td></tr><tr><td><code>fakename.list</code></td><td>op</td><td>Fake-Namen einsehen (list/info).</td></tr><tr><td><code>fakename.reload</code></td><td>op</td><td>Konfiguration neu laden.</td></tr><tr><td><code>fakename.exempt</code></td><td>false</td><td>Vor Umbenennung geschützt.</td></tr><tr><td><code>fakename.override</code></td><td>false</td><td>Schutz vor Umbenennung umgehen.</td></tr><tr><td><code>fakename.*</code></td><td>false</td><td>Wildcard</td></tr><tr><td><code>fakename.self</code></td><td>false</td><td>Eigene Namen; zusätzlich Konfigurationsschalter nötig.</td></tr><tr><td><code>fakename.history</code></td><td>op</td><td>Änderungsverlauf einsehen.</td></tr><tr><td><code>fakename.diagnostics</code></td><td>op</td><td>Betriebszustand prüfen.</td></tr><tr><td><code>fakename.reserved.override</code></td><td>op</td><td>Einen reservierten Teamnamen verwenden.</td></tr></tbody></table></div>
+<p><code>fakename.update</code> erlaubt die Updateprüfung, den Status, den bestätigten Download und den Reload der Update-Einstellungen. Standard: OP.</p>
 </section>
 
 <section class="page" data-id="config-uebersicht" data-title="Konfiguration" data-group="Referenz">
@@ -705,6 +706,30 @@ messages:
   diagnose: &quot;&lt;gray&gt;%anzahl% aktive Namen · %wartend% Speicheraufträge · ProtocolLib: %pakete% · PlaceholderAPI: %papi%&quot;
   hilfe: &quot;&lt;gold&gt;FakeName Befehle:&lt;newline&gt;&lt;gray&gt;\u2022 &lt;white&gt;/fakename &lt;Spieler&gt; &lt;Name&gt;&lt;gray&gt; - Anzeigenamen setzen (wird als &lt;white&gt;*&lt;Name&gt;&lt;gray&gt; gezeigt)&lt;newline&gt;&lt;gray&gt;\u2022 &lt;white&gt;/unfakename &lt;Spieler&gt;&lt;gray&gt; - zurücksetzen&lt;newline&gt;&lt;gray&gt;\u2022 &lt;white&gt;/fakename info &lt;Spieler&gt;&lt;gray&gt; - Status zeigen&lt;newline&gt;&lt;gray&gt;\u2022 &lt;white&gt;/fakename list&lt;gray&gt; - alle zeigen&lt;newline&gt;&lt;gray&gt;\u2022 &lt;white&gt;/fakename reload&lt;gray&gt; - Konfiguration neu laden&quot;</pre>
 <h2 data-anchor="selbstbedienung">Selbstbedienung abstimmen</h2><p>Die Vorgabe ist ausgeschaltet, mit 60 Sekunden Abstand und dauerhaften Namen. Für eine Zeitgrenze zum Beispiel sowohl <code>standard-dauer: 30m</code> als auch <code>maximale-dauer: 1h</code> setzen. Eine Vorgabedauer oberhalb des Maximums wird beim Reload abgewiesen. Die Reservierungsliste kann ausdrücklich leer sein.</p>
+<h2 data-anchor="update-einstellungen">Update-Einstellungen</h2>
+<p><code>config/updates.yml</code> steuert automatische Prüfungen und die zugehörigen Nachrichten. Änderungen mit <code>/fakename update reload</code> übernehmen.</p>
+<pre data-lang="yaml" data-source="paper/src/main/resources/config/updates.yml"># Prüfen ist automatisch möglich. Heruntergeladen wird nur mit update apply confirm.
+aktiviert: true
+beim-start-pruefen: true
+intervall-minuten: 60
+# Es werden ausschließlich stabile Releases des eigenen GitHub-Repositories verwendet.
+# Diese Datei separat mit /fakename update reload neu laden.
+nachrichten:
+  prefix: &#x27;&lt;dark_gray&gt;[&lt;/dark_gray&gt;&lt;#ac8bed&gt;FakeName&lt;/#ac8bed&gt;&lt;dark_gray&gt;]&lt;/dark_gray&gt; &#x27;
+  kein-recht: &#x27;&lt;red&gt;Dazu fehlt dir das Update-Recht.&lt;/red&gt;&#x27;
+  status: &#x27;&lt;gray&gt;Stand: &lt;state&gt; · Installiert: &lt;current&gt; · Verfügbar: &lt;available&gt; · Vorbereitet: &lt;staged&gt;&lt;/gray&gt;&#x27;
+  hilfe: &#x27;&lt;gray&gt;&lt;command&gt; update check|status|apply confirm|reload&lt;/gray&gt;&#x27;
+  deaktiviert: &#x27;&lt;yellow&gt;Die Updatefunktion ist in config/updates.yml ausgeschaltet.&lt;/yellow&gt;&#x27;
+  neu-geladen: &#x27;&lt;green&gt;Update-Einstellungen und Texte neu geladen.&lt;/green&gt;&#x27;
+  reload-fehler: &#x27;&lt;red&gt;Die Update-Datei ist ungültig. Bisherige Werte gelten weiter; Einzelheiten stehen im Serverlog.&lt;/red&gt;&#x27;
+  verfuegbar: &#x27;&lt;green&gt;&lt;version&gt; ist verfügbar. Mit &lt;command&gt; update apply confirm für den nächsten Start vorbereiten.&lt;/green&gt;&#x27;
+  aktuell: &#x27;&lt;gray&gt;Du verwendest die aktuelle stabile Version &lt;version&gt;.&lt;/gray&gt;&#x27;
+  zuerst-pruefen: &#x27;&lt;yellow&gt;Bitte zuerst &lt;command&gt; update check ausführen. Ein Prüfergebnis gilt 15 Minuten.&lt;/yellow&gt;&#x27;
+  ordner-deaktiviert: &#x27;&lt;red&gt;Papers Update-Ordner ist deaktiviert. In bukkit.yml einen eigenen Update-Ordner einrichten.&lt;/red&gt;&#x27;
+  laedt: &#x27;&lt;gray&gt;&lt;version&gt; wird heruntergeladen und geprüft.&lt;/gray&gt;&#x27;
+  vorbereitet: &#x27;&lt;green&gt;&lt;version&gt; liegt geprüft im Update-Ordner. Paper übernimmt es beim nächsten normalen Serverstart.&lt;/green&gt;&#x27;
+  laeuft: &#x27;&lt;yellow&gt;Eine Update-Prüfung oder ein Download läuft bereits.&lt;/yellow&gt;&#x27;
+  fehler: &#x27;&lt;red&gt;Das Update konnte nicht vorbereitet werden. Laufende JAR und vorhandene Update-Datei bleiben erhalten; Einzelheiten stehen im Serverlog.&lt;/red&gt;&#x27;</pre>
 </section>
 
 <section class="page" data-id="speicher" data-title="Speicherung und Sicherungen" data-group="Betrieb">
@@ -714,6 +739,14 @@ messages:
 
 <section class="page" data-id="betrieb" data-title="Betrieb und Updates" data-group="Betrieb">
 <h1>Betrieb und Updates</h1><p>Stoppe den Server vor einem JAR-Wechsel. Behalte <code>config.yml</code> und <code>fakenames.yml</code>, ersetze die alte JAR durch die passende Variante und starte wieder. Mit <code>/fakename list</code> prüfst du die gespeicherten Namen.</p><p>Für reine Text- oder Regeländerungen reicht <code>/fakename reload</code>. Der Reload bindet die vorhandene Paketumschreibung neu. Er installiert keine neue JAR und lädt keine neu hinzugekommenen Zusatzplugins. Sind PlaceholderAPI oder ProtocolLib neu hinzugekommen, starte den Server regulär neu.</p>
+<h2 data-anchor="plugin-updates">Updates im Spiel oder über die Konsole</h2>
+<p>Mit <code>/fakename update check</code> suchst du nach einer neueren stabilen Version. <code>/fakename update status</code> zeigt die installierte, verfügbare und in dieser Sitzung vorbereitete Version. Ein Prüfergebnis gilt 15 Minuten. Erst <code>/fakename update apply confirm</code> lädt die gefundene JAR herunter.</p>
+<pre data-lang="cmd">/fakename update check
+/fakename update status
+/fakename update apply confirm</pre>
+<p>Der Download läuft im Hintergrund. Dateigröße, SHA-256 aus <code>SHA256SUMS.txt</code>, GitHubs Prüfsumme, Pluginname, Hauptklasse, Java-Bytecode und Paper-API werden geprüft. Die installierte Paper-Variante und der Dateiname bleiben erhalten. Die JAR kommt in Papers Update-Ordner; die laufende Datei bleibt unangetastet. Paper übernimmt sie beim nächsten normalen Serverstart. Der Befehl startet den Server nicht neu.</p>
+<p>Die Berechtigung dafür heißt <code>fakename.update</code> und gilt für die Konsole sowie im Spiel. OPs haben sie standardmäßig. Automatische Prüfungen lassen sich in <code>config/updates.yml</code> abschalten oder zeitlich ändern; automatische Downloads gibt es nicht. Diese Datei enthält auch die Update-Nachrichten und wird separat mit <code>/fakename update reload</code> geladen. Ein ungültiger Reload lässt die bisherigen Update-Einstellungen aktiv. Eigene Werte bleiben erhalten, fehlende Vorgaben werden beim Lesen ergänzt.</p>
+<p>Ist <code>settings.update-folder</code> in <code>bukkit.yml</code> leer, ist die Vorbereitung deaktiviert. Verwende einen eigenen Update-Ordner, üblicherweise <code>update</code>, und keinen Pfad zum laufenden Pluginordner. Eine fehlgeschlagene Prüfung oder ein fehlgeschlagener Download ersetzt weder die laufende JAR noch ein bereits vorhandenes Update.</p>
 </section>
 
 <section class="page" data-id="fehlerbehebung" data-title="Fehlerbehebung" data-group="Betrieb">
@@ -750,7 +783,7 @@ python scripts/prepare-release.py</pre>
 <h1>Changelog</h1><div class="command-tools" role="search" aria-label="Versionen filtern"><label for="changelogFilter">Versionen filtern</label><div class="command-filter-row"><input id="changelogFilter" type="search" placeholder="Name, Stichwort oder Version" autocomplete="off" spellcheck="false" aria-controls="changelogVersions" aria-describedby="changelogFilterHint"><button type="button" id="changelogReset">Zurücksetzen</button></div><p id="changelogFilterHint">Mehrere Wörter grenzen die Treffer ein.</p><p id="changelogCount" role="status"></p></div><p id="changelogEmpty" class="empty" hidden>Keine passenden Treffer. Filter zurücksetzen.</p>
 <h2 data-anchor="v1-2-1">v1.2.1</h2>
 <p><time datetime="2026-11-28">28.11.2026</time> · Stabile Version</p>
-<ul><li>YAML-Änderungen werden vor dem Dateiaustausch gegen dieselbe UTF-8-Größengrenze wie beim Laden geprüft. Zu große Änderungen lassen Daten, aktive Zustände und die Vorgängersicherung erhalten.</li><li>Regressionstests prüfen Umlaute, die unveränderte Sicherung und das erneute Laden nach einer abgewiesenen Änderung.</li></ul>
+<ul><li>Das Startbanner verwendet die eigene Handbuchfarbe.</li><li>Updateprüfung, Status und bestätigter Download für den nächsten normalen Serverstart. Die installierte Plattformvariante bleibt erhalten; ungültige Downloads ersetzen keine Dateien.</li><li>YAML-Änderungen werden vor dem Dateiaustausch gegen dieselbe UTF-8-Größengrenze wie beim Laden geprüft. Zu große Änderungen lassen Daten, aktive Zustände und die Vorgängersicherung erhalten.</li><li>Regressionstests prüfen Umlaute, die unveränderte Sicherung und das erneute Laden nach einer abgewiesenen Änderung.</li></ul>
 <p><strong>Update:</strong> Die passende JAR bei gestopptem Server ersetzen. Dateien und Konfiguration bleiben erhalten. Die Lesegrenze von 16 MiB für fakenames.yml gilt jetzt auch vor dem Schreiben. Bei einer bereits zu großen Datei zuerst die Logmeldung prüfen und eine passende Sicherung vergleichen.</p>
 <h2 data-anchor="v1-2-0">v1.2.0</h2>
 <p><time datetime="2026-11-28">28.11.2026</time> · Stabile Version</p>

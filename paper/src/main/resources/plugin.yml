@@ -18,6 +18,7 @@ commands:
     permission: fakename.clear
     permission-message: "§8[§6FakeName§8] §cDazu hast du keine Berechtigung."
 permissions:
+  fakename.update: { description: Updates prüfen und bestätigt für den nächsten Start vorbereiten., default: op }
   fakename.self: { description: Eigenen Fake-Namen ändern, wenn die Selbstbedienung aktiviert ist., default: false }
   fakename.history: { description: Gespeicherte Namensänderungen einsehen., default: op }
   fakename.diagnostics: { description: Speicher und optionale Anbindungen prüfen., default: op }
