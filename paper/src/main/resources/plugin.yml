@@ -9,7 +9,7 @@ softdepend: [PlaceholderAPI, ProtocolLib]
 commands:
   fakename:
     description: Fake-Namen setzen, ansehen oder die Konfiguration neu laden.
-    usage: /fakename <Spieler> <Name> | list | info <Spieler> | reload
+    usage: /fakename <Spieler> <Name> [Dauer] | me <Name> [Dauer] | list [Seite] | info <Spieler> | history <Spieler> | reload
     aliases: [fname]
   unfakename:
     description: Entfernt den Fake-Namen eines Spielers.
@@ -18,6 +18,10 @@ commands:
     permission: fakename.clear
     permission-message: "§8[§6FakeName§8] §cDazu hast du keine Berechtigung."
 permissions:
+  fakename.self: { description: Eigenen Fake-Namen ändern, wenn die Selbstbedienung aktiviert ist., default: false }
+  fakename.history: { description: Gespeicherte Namensänderungen einsehen., default: op }
+  fakename.diagnostics: { description: Speicher und optionale Anbindungen prüfen., default: op }
+  fakename.reserved.override: { description: Einen für das Team reservierten Namen verwenden., default: op }
   fakename.set: { description: Fake-Namen setzen., default: op }
   fakename.clear: { description: Fake-Namen entfernen., default: op }
   fakename.list: { description: Fake-Namen einsehen (list/info)., default: op }

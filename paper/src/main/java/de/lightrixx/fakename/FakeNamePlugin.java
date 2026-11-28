@@ -17,6 +17,9 @@ public final class FakeNamePlugin extends JavaPlugin {
     private FakeNameService service;
     private NametagSpufer nametagSpufer;
     private Object papiExpansion;
+    private FakeNameAuftraege auftraege;
+    private boolean ablaufAuftrag;
+    private long ablaufWiederholenAb;
 
     @Override
     public void onEnable() {
@@ -56,8 +59,9 @@ public final class FakeNamePlugin extends JavaPlugin {
         var dienst = new FakeNameService(new File(getDataFolder(), "fakenames.yml"));
         dienst.laden();
         this.service = dienst;
-        getServer().getPluginManager().registerEvents(new FakeNameListener(dienst, this::speichereAsync), this);
-        var befehl = new FakeNameBefehl(dienst, konfig, this::speichereAsync, this::aktualisiereNametag);
+        this.auftraege = new FakeNameAuftraege(this);
+        getServer().getPluginManager().registerEvents(new FakeNameListener(dienst, this::echtNamenAktualisieren), this);
+        var befehl = new FakeNameBefehl(this, dienst, konfig, auftraege);
         var fakename = getCommand("fakename");
         if (fakename == null) {
             LOG.warn("Der Befehl 'fakename' ist nicht in der plugin.yml definiert.");
@@ -84,10 +88,12 @@ public final class FakeNamePlugin extends JavaPlugin {
             });
         }
         LOG.info("FakeName by lightrixx aktiviert ({} aktive Fake-Namen).", dienst.alle().size());
+        getServer().getScheduler().runTaskTimer(this, this::ablaufPruefen, 20L, 20L);
     }
 
     @Override
     public void onDisable() {
+        if (auftraege != null) auftraege.close();
         try {
             if (service != null) {
                 for (Player online : getServer().getOnlinePlayers()) {
@@ -111,13 +117,6 @@ public final class FakeNamePlugin extends JavaPlugin {
             }
             papiExpansion = null;
         }
-        if (service != null) {
-            try {
-                service.speichern();
-            } catch (Exception e) {
-                LOG.warn("Fake-Namen konnten beim Stop nicht gespeichert werden.", e);
-            }
-        }
         if (nametagSpufer != null) {
             try {
                 nametagSpufer.stoppen();
@@ -134,22 +133,44 @@ public final class FakeNamePlugin extends JavaPlugin {
         LOG.info("FakeName deaktiviert.");
     }
 
-    void speichereAsync() {
-        var dienst = service;
-        if (dienst == null) {
-            return;
-        }
-        try {
-            getServer().getScheduler().runTaskAsynchronously(this, () -> {
-                try {
-                    dienst.speichern();
-                } catch (Exception e) {
-                    LOG.warn("Fake-Namen konnten nicht gespeichert werden.", e);
-                }
-            });
-        } catch (Exception e) {
-            LOG.debug("Async-Speichern konnte nicht geplant werden.", e);
-        }
+    void echtNamenAktualisieren(java.util.UUID id, String name) {
+        auftraege.ausfuehren(() -> service.dauerhaft(() -> service.aktualisiereEchtNamen(id, name)),
+                changed -> anzeigeAktualisieren(id), failure -> LOG.warn("Echter Name für {} konnte nicht aktualisiert werden.", id, failure));
+    }
+
+    private void ablaufPruefen() {
+        if (ablaufAuftrag || System.currentTimeMillis() < ablaufWiederholenAb || service.abgelaufene().isEmpty()) return;
+        var ids = service.abgelaufene();
+        // Eine abgelaufene Anzeige darf auch bei einem Dateifehler nicht weiter aktiv bleiben.
+        ids.forEach(this::anzeigeAktualisieren);
+        ablaufAuftrag = true;
+        auftraege.ausfuehren(() -> service.dauerhaft(service::abgelaufeneEntfernen), removed -> {
+            ablaufAuftrag = false;
+            for (var id : removed) {
+                anzeigeAktualisieren(id);
+                var player = getServer().getPlayer(id);
+                if (player != null) player.sendMessage(MiniMessageTexte.mitPrefix(konfiguration.prefix(), konfiguration.nachricht("abgelaufen"), java.util.Map.of(), java.util.Set.of()));
+            }
+        }, failure -> { ablaufAuftrag = false; ablaufWiederholenAb = System.currentTimeMillis() + 30_000; });
+    }
+
+    void anzeigeAktualisieren(java.util.UUID id) {
+        var player = getServer().getPlayer(id);
+        if (player == null || !player.isOnline()) return;
+        var active = service.eintrag(id);
+        if (active.isPresent()) FakeNameAnwendung.anwenden(player, active.get().fakeName());
+        else FakeNameAnwendung.zuruecksetzen(player);
+        aktualisiereNametag(player);
+    }
+
+    boolean paketeAktiv() { return nametagSpufer != null; }
+    boolean platzhalterAktiv() { return papiExpansion != null; }
+
+    void konfigurationNeuLaden() {
+        konfiguration.laden();
+        if (nametagSpufer != null) { nametagSpufer.stoppen(); nametagSpufer = null; }
+        nametagSpufer = starteNametagSpoofing(konfiguration, service);
+        for (Player player : getServer().getOnlinePlayers()) anzeigeAktualisieren(player.getUniqueId());
     }
 
     private NametagSpufer starteNametagSpoofing(FakeNameKonfiguration konfig, FakeNameService dienst) {

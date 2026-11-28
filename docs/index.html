@@ -561,7 +561,7 @@ details>div{padding:14px 18px 2px}
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
   </button>
   <button class="brand" id="brand" aria-label="Zur Startseite des Handbuchs"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#7544bd"/><g fill="none" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7c5 2 11 2 16 0v7c0 5-4 9-8 10-4-1-8-5-8-10V7Z"/><path d="m9 13 3 1m4 0 3-1M11 18c2 2 4 2 6 0"/></g></svg>FakeName <small>Handbuch</small></button>
-  <span class="ver">v1.1.1</span>
+  <span class="ver">v1.2.0</span>
   <div class="grow"></div>
   <button class="search-btn" id="searchBtn" aria-label="Handbuch durchsuchen">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -586,7 +586,7 @@ details>div{padding:14px 18px 2px}
 </section>
 
 <section class="page" data-id="installation" data-title="Installation und Voraussetzungen" data-group="Start">
-<h1>Installation</h1><p>Im <a href="https://github.com/thelightrixx/FakeName/releases/tag/v1.1.1">Release v1.1.1</a> findest du beide Varianten. Wähle genau eine für deinen Server:</p><div class="tbl"><table><thead><tr><th>Server</th><th>Java</th><th>Datei</th></tr></thead><tbody><tr><td>Paper/Purpur 1.21.8</td><td>21</td><td><code>FakeName-v1.1.1-paper-1.21.jar</code></td></tr><tr><td>Paper/Purpur 26.1</td><td>25</td><td><code>FakeName-v1.1.1-paper.jar</code></td></tr></tbody></table></div><p>Weitere Plugins sind nicht erforderlich. PlaceholderAPI und ProtocolLib sind optional; ihre Aufgaben stehen unter <a href="#/funktionsweise">Funktionsweise</a>. Folia wird nicht unterstützt.</p><h2 data-anchor="download-pruefen">Herunterladen und starten</h2><ol><li>JAR und <code>SHA256SUMS.txt</code> aus demselben Release laden. Den SHA-256-Wert der JAR mit ihrem Eintrag vergleichen.</li><li>Server stoppen und vorhandene Plugin-Daten sichern.</li><li>Die JAR in <code>plugins/</code> legen. Bei einem Update die alte JAR ersetzen.</li><li>Server starten und im Log prüfen, ob das Plugin aktiviert wurde.</li></ol><p>Mit <code>Get-FileHash -Algorithm SHA256 &lt;Dateiname&gt;</code> zeigt PowerShell den Hash an; unter Linux geht das mit <code>sha256sum &lt;Dateiname&gt;</code>, unter macOS mit <code>shasum -a 256 &lt;Dateiname&gt;</code>.</p><p>Danach geht es mit den <a href="#/schnellstart">ersten Schritten</a> weiter.</p>
+<h1>Installation</h1><p>Im <a href="https://github.com/thelightrixx/FakeName/releases/tag/v1.2.0">Release v1.2.0</a> findest du beide Varianten. Wähle genau eine für deinen Server:</p><div class="tbl"><table><thead><tr><th>Server</th><th>Java</th><th>Datei</th></tr></thead><tbody><tr><td>Paper/Purpur 1.21.8</td><td>21</td><td><code>FakeName-v1.2.0-paper-1.21.jar</code></td></tr><tr><td>Paper/Purpur 26.1</td><td>25</td><td><code>FakeName-v1.2.0-paper.jar</code></td></tr></tbody></table></div><p>Weitere Plugins sind nicht erforderlich. PlaceholderAPI und ProtocolLib sind optional; ihre Aufgaben stehen unter <a href="#/funktionsweise">Funktionsweise</a>. Folia wird nicht unterstützt.</p><h2 data-anchor="download-pruefen">Herunterladen und starten</h2><ol><li>JAR und <code>SHA256SUMS.txt</code> aus demselben Release laden. Den SHA-256-Wert der JAR mit ihrem Eintrag vergleichen.</li><li>Server stoppen und vorhandene Plugin-Daten sichern.</li><li>Die JAR in <code>plugins/</code> legen. Bei einem Update die alte JAR ersetzen.</li><li>Server starten und im Log prüfen, ob das Plugin aktiviert wurde.</li></ol><p>Mit <code>Get-FileHash -Algorithm SHA256 &lt;Dateiname&gt;</code> zeigt PowerShell den Hash an; unter Linux geht das mit <code>sha256sum &lt;Dateiname&gt;</code>, unter macOS mit <code>shasum -a 256 &lt;Dateiname&gt;</code>.</p><p>Danach geht es mit den <a href="#/schnellstart">ersten Schritten</a> weiter.</p>
 </section>
 
 <section class="page" data-id="schnellstart" data-title="Schnellstart" data-group="Start">
@@ -606,29 +606,30 @@ details>div{padding:14px 18px 2px}
 <h2 data-anchor="schutz">Geschützte Spieler</h2><p>Ist <code>regeln.exempt-schutz</code> aktiv, schützt <code>fakename.exempt</code> einen online befindlichen Spieler vor dem Umbenennen. Wer <code>fakename.override</code> hat, darf diesen Schutz umgehen. Beide Rechte sind standardmäßig aus, auch für OPs.</p>
 <h2 data-anchor="andere-plugins">Andere Namensanzeigen</h2><p>Chat-, TAB- und Scoreboard-Plugins können dieselben Anzeigen verändern. Prüfe deren Einstellungen, wenn eine Änderung sofort wieder verschwindet. ProtocolLib ist nur für die zusätzliche Paketumschreibung nötig; fällt sie aus, laufen die übrigen Funktionen weiter.</p>
 <p>PlaceholderAPI stellt <code>%fakename_display%</code>, <code>%fakename_fake%</code>, <code>%fakename_real%</code> und <code>%fakename_has%</code> bereit. <code>display</code> liefert den Fake-Namen mit Stern oder den echten Namen, <code>fake</code> nur den Fake-Namen, <code>real</code> den echten Namen und <code>has</code> den Wert <code>true</code> oder <code>false</code>.</p>
+<h2 data-anchor="zeit-und-selbstbedienung">Zeit und eigene Namenswahl</h2><p>Eine Dauer wie <code>30m</code>, <code>2h30m</code> oder <code>7d</code> begrenzt den Namen. <code>perm</code> bedeutet dauerhaft; ohne Dauer gilt bei Verwaltungsbefehlen ebenfalls dauerhaft. Nach dem Ablauf gilt wieder die echte Anzeige, auch wenn der Server zwischenzeitlich gestoppt war.</p><p>Selbstbedienung braucht <code>fakename.self</code> und <code>selbstbedienung.aktiv</code>. Vorgabedauer und Höchstdauer gelten für eigene Namenswahlen. Der Änderungsabstand gilt auch für <code>me off</code>; administrative Änderungen haben keinen solchen Abstand. Reservierte Namen schützen etwa <code>Admin</code> oder <code>Server</code> und erfordern ein eigenes Übersteuerungsrecht.</p>
 </section>
 
 <section class="page" data-id="befehle" data-title="Befehle" data-group="Nutzung">
 <h1>Befehle</h1><div class="command-tools" role="search" aria-label="Befehle filtern"><label for="commandFilter">Befehle filtern</label><div class="command-filter-row"><input id="commandFilter" type="search" placeholder="Name, Stichwort oder Version" autocomplete="off" spellcheck="false" aria-controls="commandIndex" aria-describedby="commandFilterHint"><button type="button" id="commandReset">Zurücksetzen</button></div><p id="commandFilterHint">Mehrere Wörter grenzen die Treffer ein.</p><p id="commandCount" role="status"></p></div><p id="commandEmpty" class="empty" hidden>Keine passenden Treffer. Filter zurücksetzen.</p>
-<div class="tbl"><table data-command-index id="commandIndex"><thead><tr><th>Befehl</th><th>Wirkung</th><th>Recht</th></tr></thead><tbody><tr><td><code>/fakename &lt;Spieler&gt; &lt;Name&gt;</code></td><td>Setzt den Anzeigenamen.</td><td><code>fakename.set</code></td></tr><tr><td><code>/fakename list</code></td><td>Zeigt alle gespeicherten Fake-Namen.</td><td><code>fakename.list</code></td></tr><tr><td><code>/fakename info &lt;Spieler&gt;</code></td><td>Zeigt den Fake-Namen und wer ihn gesetzt hat.</td><td><code>fakename.list</code></td></tr><tr><td><code>/fakename reload</code></td><td>Lädt Einstellungen und Nachrichtentexte neu.</td><td><code>fakename.reload</code></td></tr><tr><td><code>/unfakename &lt;Spieler&gt;</code></td><td>Stellt die echte Namensanzeige wieder her.</td><td><code>fakename.clear</code></td></tr></tbody></table></div>
+<div class="tbl"><table data-command-index id="commandIndex"><thead><tr><th>Befehl</th><th>Wirkung</th><th>Recht</th></tr></thead><tbody><tr><td><code>/fakename &lt;Spieler&gt; &lt;Name&gt; [Dauer]</code></td><td>Setzt den Anzeigenamen.</td><td><code>fakename.set</code></td></tr><tr><td><code>/fakename list</code></td><td>Zeigt aktive Fake-Namen, zehn pro Seite. Mit <code>list [Seite]</code> blättern.</td><td><code>fakename.list</code></td></tr><tr><td><code>/fakename info &lt;Spieler&gt;</code></td><td>Zeigt den Fake-Namen und wer ihn gesetzt hat.</td><td><code>fakename.list</code></td></tr><tr><td><code>/fakename reload</code></td><td>Lädt Einstellungen und Nachrichtentexte neu.</td><td><code>fakename.reload</code></td></tr><tr><td><code>/unfakename &lt;Spieler&gt;</code></td><td>Stellt die echte Namensanzeige wieder her.</td><td><code>fakename.clear</code></td></tr><tr><td><code>/fakename me &lt;Name&gt; [Dauer]</code></td><td>Eigenen Namen wählen; Selbstbedienung muss aktiviert sein.</td><td><code>fakename.self</code></td></tr><tr><td><code>/fakename me off</code></td><td>Eigene Anzeige zurücksetzen; der Änderungsabstand gilt ebenfalls.</td><td><code>fakename.self</code></td></tr><tr><td><code>/fakename history &lt;Spieler&gt;</code></td><td>Letzte zehn Änderungen dieses Spielers lesen.</td><td><code>fakename.history</code></td></tr><tr><td><code>/fakename version</code></td><td>Plugin-, Paper- und Java-Version.</td><td>öffentlich</td></tr><tr><td><code>/fakename diagnostics</code></td><td>Namen, Warteschlange und optionale Anbindungen prüfen.</td><td><code>fakename.diagnostics</code></td></tr></tbody></table></div>
 </section>
 
 <section class="page" data-id="rechte" data-title="Permissions" data-group="Referenz">
 <h1>Permissions</h1>
-<p>Vergib die Rechte auf dem Paper-Server. <code>op</code> gilt für Operatoren, <code>true</code> für alle Spieler. Bei <code>false</code> musst du das Recht selbst vergeben.</p><div class="tbl"><table><thead><tr><th>Recht</th><th>Standard</th><th>Aufgabe</th></tr></thead><tbody><tr><td><code>fakename.set</code></td><td>op</td><td>Fake-Namen setzen.</td></tr><tr><td><code>fakename.clear</code></td><td>op</td><td>Fake-Namen entfernen.</td></tr><tr><td><code>fakename.list</code></td><td>op</td><td>Fake-Namen einsehen (list/info).</td></tr><tr><td><code>fakename.reload</code></td><td>op</td><td>Konfiguration neu laden.</td></tr><tr><td><code>fakename.exempt</code></td><td>false</td><td>Vor Umbenennung geschützt.</td></tr><tr><td><code>fakename.override</code></td><td>false</td><td>Schutz vor Umbenennung umgehen.</td></tr><tr><td><code>fakename.*</code></td><td>false</td><td>Wildcard</td></tr></tbody></table></div>
+<p>Vergib die Rechte auf dem Paper-Server. <code>op</code> gilt für Operatoren, <code>true</code> für alle Spieler. Bei <code>false</code> musst du das Recht selbst vergeben.</p><div class="tbl"><table><thead><tr><th>Recht</th><th>Standard</th><th>Aufgabe</th></tr></thead><tbody><tr><td><code>fakename.set</code></td><td>op</td><td>Fake-Namen setzen.</td></tr><tr><td><code>fakename.clear</code></td><td>op</td><td>Fake-Namen entfernen.</td></tr><tr><td><code>fakename.list</code></td><td>op</td><td>Fake-Namen einsehen (list/info).</td></tr><tr><td><code>fakename.reload</code></td><td>op</td><td>Konfiguration neu laden.</td></tr><tr><td><code>fakename.exempt</code></td><td>false</td><td>Vor Umbenennung geschützt.</td></tr><tr><td><code>fakename.override</code></td><td>false</td><td>Schutz vor Umbenennung umgehen.</td></tr><tr><td><code>fakename.*</code></td><td>false</td><td>Wildcard</td></tr><tr><td><code>fakename.self</code></td><td>false</td><td>Eigene Namen; zusätzlich Konfigurationsschalter nötig.</td></tr><tr><td><code>fakename.history</code></td><td>op</td><td>Änderungsverlauf einsehen.</td></tr><tr><td><code>fakename.diagnostics</code></td><td>op</td><td>Betriebszustand prüfen.</td></tr><tr><td><code>fakename.reserved.override</code></td><td>op</td><td>Einen reservierten Teamnamen verwenden.</td></tr></tbody></table></div>
 </section>
 
 <section class="page" data-id="config-uebersicht" data-title="Konfiguration" data-group="Referenz">
-<h1>Konfiguration</h1><p>Die Einstellungen und Nachrichten stehen in <code>plugins/FakeName/config.yml</code>. Mit <code>/fakename reload</code> lädst du sie neu. Ein YAML-Fehler lässt die bisher geladenen Einstellungen bestehen. Nach Änderungen an <code>nametag-spoof</code> den Server neu starten, da die Paketumschreibung beim Start eingerichtet wird.</p>
-<p>In Nachrichten kannst du MiniMessage verwenden. Namen und Eingaben werden als Text eingesetzt; <code>%fake%</code> enthält bereits die Formatierung für Stern und Namen. Der Stern ist kein frei einstellbarer Präfix.</p><pre data-lang="yaml" data-source="paper/src/main/resources/config.yml"># FakeName · Einstellungen und Nachrichten
+<h1>Konfiguration</h1><p>Die Einstellungen und Nachrichten stehen in <code>plugins/FakeName/config.yml</code>. Mit <code>/fakename reload</code> lädst du sie neu. Ein YAML-Fehler lässt die bisher geladenen Einstellungen bestehen. Auch <code>nametag-spoof</code> wird beim Reload neu gebunden. Neu installierte Zusatzplugins benötigen einen regulären Serverneustart.</p>
+<p>In Nachrichten kannst du MiniMessage verwenden. Namen und Eingaben werden als Text eingesetzt; <code>%fake%</code> enthält Stern und Namen als Text. Der Stern ist kein frei einstellbarer Präfix.</p><pre data-lang="yaml" data-source="paper/src/main/resources/config.yml"># FakeName · Einstellungen und Nachrichten
 # Autor: lightrixx
 # Datei: plugins/FakeName/config.yml
 # Nachrichten verwenden MiniMessage. Namen und Eingaben bleiben Klartext;
-# %fake% enthält bereits den grauen Stern und den weißen Namen.
+# %fake% enthält den sichtbaren Stern und den Namen als Text.
 # Der Stern ist immer sichtbar. Echte Namen bleiben für Befehle gültig.
-# Texte und Regeln: /fakename reload. nametag-spoof: Server neu starten.
+# Texte, Regeln und nametag-spoof: /fakename reload.
 
-prefix: "&lt;dark_gray&gt;[&lt;gold&gt;FakeName&lt;dark_gray&gt;]"
+prefix: &quot;&lt;dark_gray&gt;[&lt;gold&gt;FakeName&lt;dark_gray&gt;]&quot;
 
 # true: Namensschild über dem Kopf und TAB-Eintrag werden per ProtocolLib
 # ebenfalls auf *FakeName umgeschrieben (Rang-Prefixe aus Scoreboard-Teams
@@ -649,46 +650,73 @@ regeln:
   # true: Spieler mit dem Recht fakename.exempt können nur mit
   # dem Recht fakename.override umbenannt werden.
   exempt-schutz: true
+  # Diese Namen dürfen nur mit fakename.reserved.override vergeben werden.
+  reservierte-namen: [Admin, Moderator, Server, Konsole]
+
+selbstbedienung:
+  # Zusätzlich das Recht fakename.self vergeben.
+  aktiv: false
+  abstand-sekunden: 60
+  standard-dauer: perm
+  # perm erlaubt auch dauerhafte eigene Namen, sonst z. B. 1d als Obergrenze.
+  maximale-dauer: perm
 
 messages:
-  kein-recht: "&lt;red&gt;Dazu hast du keine Berechtigung."
-  fehler: "&lt;red&gt;Der Befehl ist fehlgeschlagen (Details in der Konsole)."
-  syntax: "&lt;red&gt;Verwendung: /fakename &lt;Spieler&gt; &lt;FakeName&gt; | /fakename list | /fakename info &lt;Spieler&gt; | /fakename reload"
-  syntax-unfake: "&lt;red&gt;Verwendung: /unfakename &lt;Spieler&gt;"
-  syntax-info: "&lt;red&gt;Verwendung: /fakename info &lt;Spieler&gt;"
-  nie-gesehen: "&lt;red&gt;Spieler '%spieler%' ist auf diesem Server nicht bekannt."
-  ungueltig-leer: "&lt;red&gt;Bitte einen Fake-Namen angeben (Buchstaben, Zahlen, _)."
-  ungueltig-kurz: "&lt;red&gt;'%eingabe%' ist zu kurz (mindestens %min% Zeichen)."
-  ungueltig-lang: "&lt;red&gt;'%eingabe%' ist zu lang (maximal %max% Zeichen)."
-  ungueltig-zeichen: "&lt;red&gt;'%eingabe%' enthält unerlaubte Zeichen (erlaubt: A-Z, a-z, 0-9, _)."
-  eigener-name: "&lt;red&gt;Der Fake-Name darf nicht dem echten Namen entsprechen."
-  kollision-echt: "&lt;red&gt;%fake% ist der echte Name eines anderen Spielers."
-  kollision-fake: "&lt;red&gt;%fake% wird bereits als Fake-Name verwendet."
-  exempt: "&lt;red&gt;%spieler% ist vor Umbenennung geschuetzt."
-  gesetzt: "&lt;green&gt;%spieler% heißt jetzt %fake% &lt;gray&gt;(echter Name bleibt für Befehle nutzbar)."
-  gesetzt-ziel: "&lt;yellow&gt;Dein angezeigter Name ist jetzt %fake%."
-  entfernt: "&lt;green&gt;Fake-Name von %spieler% entfernt."
-  entfernt-ziel: "&lt;yellow&gt;Dein angezeigter Name wurde zurueckgesetzt."
-  nichts-zu-entfernen: "&lt;yellow&gt;%spieler% hat keinen Fake-Namen."
-  liste-kopf: "&lt;gold&gt;Fake-Namen &lt;gray&gt;(%anzahl%):"
-  liste-eintrag: "&lt;gray&gt;\u2022 &lt;white&gt;%spieler% &lt;gray&gt;\u2192 %fake%"
-  liste-leer: "&lt;gray&gt;Keine Fake-Namen gesetzt."
-  info-mit: "&lt;gold&gt;%spieler% &lt;gray&gt;\u2192 %fake% &lt;gray&gt;(von %von%)"
-  info-ohne: "&lt;gray&gt;%spieler% hat keinen Fake-Namen."
-  reload-ok: "&lt;green&gt;FakeName-Konfiguration neu geladen."
-  hilfe: "&lt;gold&gt;FakeName Befehle:&lt;newline&gt;&lt;gray&gt;\u2022 &lt;white&gt;/fakename &lt;Spieler&gt; &lt;Name&gt;&lt;gray&gt; - Anzeigenamen setzen (wird als &lt;white&gt;*&lt;Name&gt;&lt;gray&gt; gezeigt)&lt;newline&gt;&lt;gray&gt;\u2022 &lt;white&gt;/unfakename &lt;Spieler&gt;&lt;gray&gt; - zurücksetzen&lt;newline&gt;&lt;gray&gt;\u2022 &lt;white&gt;/fakename info &lt;Spieler&gt;&lt;gray&gt; - Status zeigen&lt;newline&gt;&lt;gray&gt;\u2022 &lt;white&gt;/fakename list&lt;gray&gt; - alle zeigen&lt;newline&gt;&lt;gray&gt;\u2022 &lt;white&gt;/fakename reload&lt;gray&gt; - Konfiguration neu laden"</pre>
+  kein-recht: &quot;&lt;red&gt;Dazu hast du keine Berechtigung.&quot;
+  fehler: &quot;&lt;red&gt;Der Befehl ist fehlgeschlagen (Details in der Konsole).&quot;
+  syntax: &quot;&lt;red&gt;/fakename &lt;Spieler&gt; &lt;Name&gt; [Dauer] · me &lt;Name&gt; [Dauer] · me off · list [Seite] · info|history &lt;Spieler&gt; · help&quot;
+  hilfe-erweitert: &quot;&lt;gray&gt;Dauer: 30m, 2h30m, 7d oder perm. Eigene Namen: /fakename me &lt;Name&gt; [Dauer] und me off, sofern freigeschaltet. Verlauf: /fakename history &lt;Spieler&gt;. Betrieb: /fakename version und diagnostics.&quot;
+  syntax-unfake: &quot;&lt;red&gt;Verwendung: /unfakename &lt;Spieler&gt;&quot;
+  syntax-info: &quot;&lt;red&gt;Verwendung: /fakename info &lt;Spieler&gt;&quot;
+  nie-gesehen: &quot;&lt;red&gt;Spieler &#x27;%spieler%&#x27; ist auf diesem Server nicht bekannt.&quot;
+  ungueltig-leer: &quot;&lt;red&gt;Bitte einen Fake-Namen angeben (Buchstaben, Zahlen, _).&quot;
+  ungueltig-kurz: &quot;&lt;red&gt;&#x27;%eingabe%&#x27; ist zu kurz (mindestens %min% Zeichen).&quot;
+  ungueltig-lang: &quot;&lt;red&gt;&#x27;%eingabe%&#x27; ist zu lang (maximal %max% Zeichen).&quot;
+  ungueltig-zeichen: &quot;&lt;red&gt;&#x27;%eingabe%&#x27; enthält unerlaubte Zeichen (erlaubt: A-Z, a-z, 0-9, _).&quot;
+  eigener-name: &quot;&lt;red&gt;Der Fake-Name darf nicht dem echten Namen entsprechen.&quot;
+  kollision-echt: &quot;&lt;red&gt;%fake% ist der echte Name eines anderen Spielers.&quot;
+  kollision-fake: &quot;&lt;red&gt;%fake% wird bereits als Fake-Name verwendet.&quot;
+  exempt: &quot;&lt;red&gt;%spieler% ist vor Umbenennung geschuetzt.&quot;
+  gesetzt: &quot;&lt;green&gt;%spieler% heißt jetzt %fake% &lt;gray&gt;(echter Name bleibt für Befehle nutzbar).&quot;
+  gesetzt-ziel: &quot;&lt;yellow&gt;Dein angezeigter Name ist jetzt %fake%.&quot;
+  entfernt: &quot;&lt;green&gt;Fake-Name von %spieler% entfernt.&quot;
+  entfernt-ziel: &quot;&lt;yellow&gt;Dein angezeigter Name wurde zurueckgesetzt.&quot;
+  nichts-zu-entfernen: &quot;&lt;yellow&gt;%spieler% hat keinen Fake-Namen.&quot;
+  liste-kopf: &quot;&lt;gold&gt;Fake-Namen &lt;gray&gt;(%anzahl%):&quot;
+  liste-eintrag: &quot;&lt;gray&gt;\u2022 &lt;white&gt;%spieler% &lt;gray&gt;\u2192 %fake%&quot;
+  liste-leer: &quot;&lt;gray&gt;Keine Fake-Namen gesetzt.&quot;
+  info-mit: &quot;&lt;gold&gt;%spieler% &lt;gray&gt;\u2192 %fake% &lt;gray&gt;(von %von%)&quot;
+  info-ohne: &quot;&lt;gray&gt;%spieler% hat keinen Fake-Namen.&quot;
+  reload-ok: &quot;&lt;green&gt;FakeName-Konfiguration neu geladen.&quot;
+  selbst-aus: &quot;&lt;yellow&gt;Eigene Fake-Namen sind auf diesem Server nicht freigeschaltet.&quot;
+  selbst-abstand: &quot;&lt;yellow&gt;Du kannst deinen Namen in %sekunden% Sekunden erneut ändern.&quot;
+  reserviert: &quot;&lt;red&gt;Der Name %eingabe% ist für das Serverteam reserviert.&quot;
+  dauer-fehler: &quot;&lt;red&gt;Ungültige Dauer. Beispiel: 30m, 2h, 1d oder perm.&quot;
+  dauer-limit: &quot;&lt;red&gt;Diese Dauer überschreitet die Grenze für eigene Fake-Namen.&quot;
+  gespeichert-fehler: &quot;&lt;red&gt;Die Änderung konnte nicht gespeichert werden. Dein bisheriger Name bleibt erhalten; Details stehen im Serverlog.&quot;
+  gespeichert: &quot;&lt;green&gt;Der Fake-Name ist gespeichert.&quot;
+  abgelaufen: &quot;&lt;yellow&gt;Dein zeitlich begrenzter Fake-Name ist abgelaufen.&quot;
+  liste-seite: &quot;&lt;gray&gt;Seite %seite% von %seiten% · %anzahl% aktive Fake-Namen&quot;
+  info-dauer: &quot;&lt;gray&gt;Gültig bis: %ablauf%&quot;
+  historie-kopf: &quot;&lt;gold&gt;Letzte Namensänderungen von %spieler%:&quot;
+  historie-eintrag: &quot;&lt;gray&gt;%zeit% · %vorher% → %nachher% · von %von%&quot;
+  historie-leer: &quot;&lt;gray&gt;Für diesen Spieler gibt es noch keine gespeicherten Änderungen.&quot;
+  version: &quot;&lt;gray&gt;FakeName %version% · Paper %paper% · Java %java%&quot;
+  diagnose: &quot;&lt;gray&gt;%anzahl% aktive Namen · %wartend% Speicheraufträge · ProtocolLib: %pakete% · PlaceholderAPI: %papi%&quot;
+  hilfe: &quot;&lt;gold&gt;FakeName Befehle:&lt;newline&gt;&lt;gray&gt;\u2022 &lt;white&gt;/fakename &lt;Spieler&gt; &lt;Name&gt;&lt;gray&gt; - Anzeigenamen setzen (wird als &lt;white&gt;*&lt;Name&gt;&lt;gray&gt; gezeigt)&lt;newline&gt;&lt;gray&gt;\u2022 &lt;white&gt;/unfakename &lt;Spieler&gt;&lt;gray&gt; - zurücksetzen&lt;newline&gt;&lt;gray&gt;\u2022 &lt;white&gt;/fakename info &lt;Spieler&gt;&lt;gray&gt; - Status zeigen&lt;newline&gt;&lt;gray&gt;\u2022 &lt;white&gt;/fakename list&lt;gray&gt; - alle zeigen&lt;newline&gt;&lt;gray&gt;\u2022 &lt;white&gt;/fakename reload&lt;gray&gt; - Konfiguration neu laden&quot;</pre>
+<h2 data-anchor="selbstbedienung">Selbstbedienung abstimmen</h2><p>Die Vorgabe ist ausgeschaltet, mit 60 Sekunden Abstand und dauerhaften Namen. Für eine Zeitgrenze zum Beispiel sowohl <code>standard-dauer: 30m</code> als auch <code>maximale-dauer: 1h</code> setzen. Eine Vorgabedauer oberhalb des Maximums wird beim Reload abgewiesen. Die Reservierungsliste kann ausdrücklich leer sein.</p>
 </section>
 
 <section class="page" data-id="speicher" data-title="Speicherung und Sicherungen" data-group="Betrieb">
-<h1>Speicherung und Sicherungen</h1><p><code>plugins/FakeName/fakenames.yml</code> speichert die Zuordnung nach UUID, echten Namen, Fake-Namen, Verfasser und Zeitpunkt. Sichere diese Datei zusammen mit <code>config.yml</code>. Beim Ersetzen einer gespeicherten Liste entsteht <code>fakenames.yml.bak</code>.</p><p>Eine fehlerhafte Datei wird beim Laden abgelehnt und bleibt erhalten. Beim Start wird FakeName dann deaktiviert. Korrigiere den gemeldeten Eintrag oder stelle eine geprüfte Sicherung wieder her. Die Speicherung nach Befehlen läuft im Hintergrund: Scheitert sie, können laufende Anzeigen neuer sein als der Stand auf der Festplatte. Behebe die Logmeldung vor dem nächsten Neustart.</p>
+<h1>Namen und Verlauf sichern</h1><p><code>fakenames.yml</code> enthält Namen nach UUID, echten Namen, Verfasser, Zeitpunkt und gegebenenfalls Ablauf. Namen aus älteren Dateien bleiben dauerhaft. Hinzu kommen höchstens 1000 Änderungsereignisse insgesamt; <code>/fakename history Spieler</code> zeigt davon die letzten zehn für das Ziel.</p><p>Änderungen laufen auf einer begrenzten Warteschlange. Erst nach erfolgreicher Speicherung werden sie sichtbar und bestätigt. Schreibfehler lassen den vorherigen Stand erhalten. Die Vorgängerdatei bleibt als <code>fakenames.yml.bak</code> erhalten. Beim Start werden fehlerhafte Einträge und doppelte YAML-Schlüssel abgewiesen; die Datei wird nicht still repariert.</p><p>Sichere <code>config.yml</code>, <code>fakenames.yml</code> und bei Bedarf den Vorgänger. Bearbeite Namensdaten nur bei gestopptem Server. Der Verlauf ist eine begrenzte Betriebshilfe, kein unbegrenztes Archiv.</p>
 </section>
 
 <section class="page" data-id="betrieb" data-title="Betrieb und Updates" data-group="Betrieb">
-<h1>Betrieb und Updates</h1><p>Stoppe den Server vor einem JAR-Wechsel. Behalte <code>config.yml</code> und <code>fakenames.yml</code>, ersetze die alte JAR durch die passende Variante und starte wieder. Mit <code>/fakename list</code> prüfst du die gespeicherten Namen.</p><p>Für reine Text- oder Regeländerungen reicht <code>/fakename reload</code>. Das installiert keine neue JAR und startet ProtocolLib nicht neu. Sind PlaceholderAPI oder ProtocolLib neu hinzugekommen, starte den Server regulär neu.</p>
+<h1>Betrieb und Updates</h1><p>Stoppe den Server vor einem JAR-Wechsel. Behalte <code>config.yml</code> und <code>fakenames.yml</code>, ersetze die alte JAR durch die passende Variante und starte wieder. Mit <code>/fakename list</code> prüfst du die gespeicherten Namen.</p><p>Für reine Text- oder Regeländerungen reicht <code>/fakename reload</code>. Der Reload bindet die vorhandene Paketumschreibung neu. Er installiert keine neue JAR und lädt keine neu hinzugekommenen Zusatzplugins. Sind PlaceholderAPI oder ProtocolLib neu hinzugekommen, starte den Server regulär neu.</p>
 </section>
 
 <section class="page" data-id="fehlerbehebung" data-title="Fehlerbehebung" data-group="Betrieb">
-<h1>Fehlerbehebung</h1><div class="tbl"><table><thead><tr><th>Problem</th><th>Nächster Schritt</th></tr></thead><tbody><tr><td>Der Name ändert sich nicht.</td><td>Mit /fakename info den gespeicherten Namen prüfen. Danach Rechte, Schutz des Zielspielers und konkurrierende Chat-/TAB-Plugins ansehen.</td></tr><tr><td>Nur das Namensschild bleibt unverändert.</td><td>ProtocolLib muss installiert und nametag-spoof beim Plugin-Start aktiv sein. Die Konsole nennt Fehler bei der Paketumschreibung.</td></tr><tr><td>Der Server kennt den Zielspieler nicht.</td><td>Den echten Namen eines Spielers verwenden, der schon auf diesem Server war. Fake-Namen sind keine Befehlsziele.</td></tr><tr><td>Nach einem Neustart fehlt eine Änderung.</td><td>Im Log nach einem Speicherfehler suchen. Datenordner und Schreibrechte prüfen; die .bak-Datei vor einer Wiederherstellung vergleichen.</td></tr></tbody></table></div><p>Für einen Fehlerbericht helfen Plugin- und Serverversion, die ausgeführten Schritte und der zugehörige Fehler aus dem Log. Entferne Zugangsdaten aus dem Bericht.</p>
+<h1>Fehlerbehebung</h1><div class="tbl"><table><thead><tr><th>Problem</th><th>Nächster Schritt</th></tr></thead><tbody><tr><td>Der Name ändert sich nicht.</td><td>Mit /fakename info den gespeicherten Namen prüfen. Danach Rechte, Schutz des Zielspielers und konkurrierende Chat-/TAB-Plugins ansehen.</td></tr><tr><td>Nur das Namensschild bleibt unverändert.</td><td>ProtocolLib muss installiert und nametag-spoof beim Plugin-Start aktiv sein. Die Konsole nennt Fehler bei der Paketumschreibung.</td></tr><tr><td>Der Server kennt den Zielspieler nicht.</td><td>Den echten Namen eines Spielers verwenden, der schon auf diesem Server war. Innerhalb der FakeName-Verwaltung kann <code>*FakeName</code> als Ziel dienen. Andere Plugins verwenden weiterhin den echten Namen.</td></tr><tr><td>Nach einem Neustart fehlt eine Änderung.</td><td>Im Log nach einem Speicherfehler suchen. Datenordner und Schreibrechte prüfen; die .bak-Datei vor einer Wiederherstellung vergleichen.</td></tr></tbody></table></div><p>Für einen Fehlerbericht helfen Plugin- und Serverversion, die ausgeführten Schritte und der zugehörige Fehler aus dem Log. Entferne Zugangsdaten aus dem Bericht.</p>
 </section>
 
 <section class="page" data-id="projektstandard" data-title="Entwicklung" data-group="Projekt">
@@ -719,6 +747,10 @@ python scripts/prepare-release.py</pre>
 
 <section class="page" id="changelogVersions" data-id="changelog" data-title="Changelog" data-group="Projekt">
 <h1>Changelog</h1><div class="command-tools" role="search" aria-label="Versionen filtern"><label for="changelogFilter">Versionen filtern</label><div class="command-filter-row"><input id="changelogFilter" type="search" placeholder="Name, Stichwort oder Version" autocomplete="off" spellcheck="false" aria-controls="changelogVersions" aria-describedby="changelogFilterHint"><button type="button" id="changelogReset">Zurücksetzen</button></div><p id="changelogFilterHint">Mehrere Wörter grenzen die Treffer ein.</p><p id="changelogCount" role="status"></p></div><p id="changelogEmpty" class="empty" hidden>Keine passenden Treffer. Filter zurücksetzen.</p>
+<h2 data-anchor="v1-2-0">v1.2.0</h2>
+<p><time datetime="2026-11-28">28.11.2026</time> · Stabile Version</p>
+<ul><li>Zeitlich begrenzte Fake-Namen mit automatischer Rückkehr zum echten Namen und begrenztem Änderungsverlauf.</li><li>Optionale Selbstbedienung mit eigenem Recht, Änderungsabstand und Höchstdauer; reservierte Teamnamen.</li><li>Änderungen werden vor der Anzeige auf einer begrenzten Warteschlange gespeichert. Listen sind paginiert; Diagnose und Nametag-Schalter lassen sich im Betrieb nutzen.</li></ul>
+<p><strong>Update:</strong> Vorhandene fakenames.yml und eigene Texte bleiben erhalten. Namen ohne Ablaufdatum bleiben dauerhaft. Selbstbedienung ist zunächst aus; zum Freischalten sowohl die Einstellung ändern als auch fakename.self vergeben. Die neuen Felder und der Verlauf entstehen beim nächsten Speichern.</p>
 <h2 data-anchor="v1-1-1">v1.1.1</h2>
 <p><time datetime="2026-11-28">28.11.2026</time> · Stabile Version</p>
 <ul>

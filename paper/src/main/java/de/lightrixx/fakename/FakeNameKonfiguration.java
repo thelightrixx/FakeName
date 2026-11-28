@@ -8,6 +8,8 @@ import org.slf4j.LoggerFactory;
 
 import java.util.Objects;
 import java.io.File;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 
 public final class FakeNameKonfiguration {
 
@@ -26,7 +28,42 @@ public final class FakeNameKonfiguration {
         try {
             plugin.saveDefaultConfig();
             var geladen = new YamlConfiguration();
-            geladen.load(new File(plugin.getDataFolder(), "config.yml"));
+            var path = new File(plugin.getDataFolder(), "config.yml").toPath();
+            if (java.nio.file.Files.size(path) > 1024 * 1024) throw new IllegalArgumentException("config.yml ist größer als 1 MiB.");
+            String content = java.nio.file.Files.readString(path, StandardCharsets.UTF_8);
+            var options = new org.yaml.snakeyaml.LoaderOptions(); options.setAllowDuplicateKeys(false); options.setCodePointLimit(1024 * 1024);
+            new org.yaml.snakeyaml.Yaml(new org.yaml.snakeyaml.constructor.SafeConstructor(options)).load(content);
+            geladen.loadFromString(content);
+            if (geladen.getKeys(false).isEmpty()) throw new IllegalArgumentException("config.yml ist leer.");
+            var defaults = new YamlConfiguration();
+            try (var input = plugin.getResource("config.yml")) {
+                if (input != null) defaults.load(new InputStreamReader(input, StandardCharsets.UTF_8));
+            }
+            geladen.setDefaults(defaults);
+            for (String section : java.util.List.of("regeln", "messages", "selbstbedienung")) {
+                if (geladen.contains(section) && !geladen.isConfigurationSection(section)) throw new IllegalArgumentException("Abschnitt erwartet: " + section);
+            }
+            for (String key : java.util.List.of("regeln.min-laenge", "regeln.max-laenge")) {
+                if (geladen.contains(key) && (!(geladen.get(key) instanceof Integer n) || n < 1 || n > 16)) throw new IllegalArgumentException("Namenslänge muss zwischen 1 und 16 liegen: " + key);
+            }
+            if (geladen.getInt("regeln.min-laenge", 3) > geladen.getInt("regeln.max-laenge", 16)) throw new IllegalArgumentException("Mindestlänge ist größer als Höchstlänge.");
+            for (String key : java.util.List.of("nametag-spoof", "regeln.kollisionsschutz", "regeln.exempt-schutz", "selbstbedienung.aktiv")) {
+                if (geladen.contains(key) && !(geladen.get(key) instanceof Boolean)) throw new IllegalArgumentException("true/false erwartet: " + key);
+            }
+            Object abstand = geladen.get("selbstbedienung.abstand-sekunden", 60);
+            if (!(abstand instanceof Integer n) || n < 0 || n > 86400) throw new IllegalArgumentException("Änderungsabstand muss zwischen 0 und 86400 Sekunden liegen.");
+            String dauer = geladen.getString("selbstbedienung.standard-dauer", "perm");
+            FakeDauer.ende(dauer, System.currentTimeMillis());
+            String maximum = geladen.getString("selbstbedienung.maximale-dauer", "perm");
+            FakeDauer.ende(maximum, System.currentTimeMillis());
+            long now = System.currentTimeMillis(), end = FakeDauer.ende(dauer, now), max = FakeDauer.ende(maximum, now);
+            if (max > 0 && (end == 0 || end > max)) throw new IllegalArgumentException("Die Standarddauer überschreitet selbstbedienung.maximale-dauer.");
+            for (String key : defaults.getKeys(true)) if (defaults.isString(key) && (key.equals("prefix") || key.startsWith("messages."))) {
+                if (!(geladen.get(key) instanceof String text) || (!key.equals("prefix") && text.isBlank())) throw new IllegalArgumentException("Text erwartet: " + key);
+            }
+            if (geladen.contains("regeln.reservierte-namen")) {
+                if (!(geladen.get("regeln.reservierte-namen") instanceof java.util.List<?> names) || names.stream().anyMatch(v -> !(v instanceof String s) || !s.matches("[A-Za-z0-9_]{1,16}"))) throw new IllegalArgumentException("Reservierte Namen müssen gültige Minecraft-Namen sein.");
+            }
             konfiguration = geladen;
         } catch (Exception e) {
             throw new IllegalStateException("config.yml konnte nicht geladen werden. Die bisherigen Einstellungen gelten weiter.", e);
@@ -40,6 +77,12 @@ public final class FakeNameKonfiguration {
     public String prefix() {
         return konfiguration.getString("prefix", STANDARD_PREFIX);
     }
+
+    public boolean selbstbedienung() { return konfiguration.getBoolean("selbstbedienung.aktiv", false); }
+    public int aenderungsAbstand() { return konfiguration.getInt("selbstbedienung.abstand-sekunden", 60); }
+    public String selbstDauer() { return konfiguration.getString("selbstbedienung.standard-dauer", "perm"); }
+    public String selbstMaximum() { return konfiguration.getString("selbstbedienung.maximale-dauer", "perm"); }
+    public boolean reserviert(String name) { return konfiguration.getStringList("regeln.reservierte-namen").stream().anyMatch(s -> s.equalsIgnoreCase(name)); }
 
     public String nachricht(String schluessel) {
         if (!konfiguration.contains("messages." + schluessel)) {

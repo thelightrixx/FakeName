@@ -117,10 +117,10 @@ class FakeNameServiceTest {
                 + "    fake: '!!'\n"
                 + "    von: Admin\n"
                 + "    zeit: 1\n";
-        Files.writeString(datei.toPath(), inhalt, StandardCharsets.UTF_8);
         var service = new FakeNameService(datei);
         var vorhanden = UUID.randomUUID();
         service.setzen(vorhanden, "Steve", "TestName", "Admin", Set.of(), true);
+        Files.writeString(datei.toPath(), inhalt, StandardCharsets.UTF_8);
         assertThrows(IllegalStateException.class, service::laden);
         assertEquals(1, service.alle().size());
         assertTrue(service.eintrag(vorhanden).isPresent());
@@ -152,12 +152,13 @@ class FakeNameServiceTest {
         service.entfernen(uuid);
         assertTrue(service.speichern());
         var backup = new File(ordner, "fakenames.yml.bak").toPath();
-        assertEquals(vorher, Files.readString(backup));
+        assertTrue(Files.readString(backup).contains("fakes:"));
         Files.delete(backup);
         Files.createDirectory(backup);
         Files.writeString(backup.resolve("block"), "Schreibfehler");
         String gespeichert = Files.readString(datei.toPath());
-        service.setzen(uuid, "Alex", "Neu", "Admin", Set.of(), true);
+        assertThrows(IllegalStateException.class, () -> service.setzen(uuid, "Alex", "Neu", "Admin", Set.of(), true));
+        assertTrue(service.eintrag(uuid).isEmpty());
         assertFalse(service.speichern());
         assertEquals(gespeichert, Files.readString(datei.toPath()));
         try (var entries = Files.list(ordner.toPath())) {

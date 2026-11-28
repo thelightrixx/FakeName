@@ -1,4 +1,4 @@
-# FakeName v1.1.1
+# FakeName v1.2.0
 
 FakeName gibt Spielern einen anderen Anzeigenamen in Chat und TAB-Liste. Der feste Stern vor dem Namen macht Fake-Namen erkennbar. Echte Minecraft-Namen und UUIDs bleiben erhalten, sodass Befehle wie `/msg Alex` weiter funktionieren.
 
@@ -14,14 +14,18 @@ Lege genau eine JAR in `plugins/` und starte den Server. Weitere Plugins sind ni
 ## Benutzen
 
 ```text
-/fakename Alex Baumeister
+/fakename Alex Baumeister 2h
 /fakename info Alex
 /unfakename Alex
 ```
 
 Das Beispiel zeigt Alex als `*Baumeister` und setzt die Anzeige danach zurück. Die Befehle brauchen `fakename.set`, `fakename.list` beziehungsweise `fakename.clear`. Standardmäßig haben OPs diese Rechte.
 
-Einstellungen und Texte stehen in `plugins/FakeName/config.yml`; die Namensliste liegt in `fakenames.yml`. Sichere beide Dateien. `/fakename reload` lädt die Konfiguration neu. Änderungen an der ProtocolLib-Anbindung brauchen einen Neustart.
+Einstellungen und Texte stehen in `plugins/FakeName/config.yml`; die Namensliste liegt in `fakenames.yml`. Sichere beide Dateien. `/fakename reload` lädt die Konfiguration neu. Auch der Nametag-Schalter wird dabei übernommen. Neu installierte Zusatzplugins brauchen einen regulären Neustart.
+
+Mit `/fakename history Alex` liest das Team die letzten Änderungen nach. `fakenames.yml` enthält dafür höchstens 1000 Einträge insgesamt. Ein Name ohne Dauer oder mit `perm` bleibt dauerhaft; zeitlich begrenzte Namen enden auch über einen Neustart hinweg.
+
+Für eigene Namenswahl aktiviere `selbstbedienung.aktiv` und vergib `fakename.self`. Dann sind `/fakename me Baumeister 30m` und `/fakename me off` verfügbar. Änderungsabstand, Vorgabedauer, Höchstdauer und reservierte Namen stehen in der Konfiguration.
 
 ## Nachlesen
 
@@ -29,7 +33,7 @@ Das [Handbuch](https://thelightrixx.github.io/FakeName/) erklärt [Befehle](docs
 
 ## Download und eigener Build
 
-Im [Release v1.1.1](https://github.com/thelightrixx/FakeName/releases/tag/v1.1.1) findest du die JARs und `SHA256SUMS.txt`. Prüfe den Hash der gewählten Datei vor der Installation.
+Im [Release v1.2.0](https://github.com/thelightrixx/FakeName/releases/tag/v1.2.0) findest du die JARs und `SHA256SUMS.txt`. Prüfe den Hash der gewählten Datei vor der Installation.
 
 Zum Bauen brauchst du JDK 25 oder neuer und Python ab 3.10. Unter Windows führt `build_all_jars.bat nobump ci` alle Prüfungen aus und stellt die Ergebnisse in `dist/` bereit. Maven wird gefunden oder als Version 3.9.11 heruntergeladen. Die [Entwicklungsanleitung](docs/index.html#/projektstandard) beschreibt auch den Build unter Linux und macOS. Ein Build erhöht keine Versionsnummer.
 

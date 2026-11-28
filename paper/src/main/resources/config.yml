@@ -2,9 +2,9 @@
 # Autor: lightrixx
 # Datei: plugins/FakeName/config.yml
 # Nachrichten verwenden MiniMessage. Namen und Eingaben bleiben Klartext;
-# %fake% enthält bereits den grauen Stern und den weißen Namen.
+# %fake% enthält den sichtbaren Stern und den Namen als Text.
 # Der Stern ist immer sichtbar. Echte Namen bleiben für Befehle gültig.
-# Texte und Regeln: /fakename reload. nametag-spoof: Server neu starten.
+# Texte, Regeln und nametag-spoof: /fakename reload.
 
 prefix: "<dark_gray>[<gold>FakeName<dark_gray>]"
 
@@ -27,11 +27,22 @@ regeln:
   # true: Spieler mit dem Recht fakename.exempt können nur mit
   # dem Recht fakename.override umbenannt werden.
   exempt-schutz: true
+  # Diese Namen dürfen nur mit fakename.reserved.override vergeben werden.
+  reservierte-namen: [Admin, Moderator, Server, Konsole]
+
+selbstbedienung:
+  # Zusätzlich das Recht fakename.self vergeben.
+  aktiv: false
+  abstand-sekunden: 60
+  standard-dauer: perm
+  # perm erlaubt auch dauerhafte eigene Namen, sonst z. B. 1d als Obergrenze.
+  maximale-dauer: perm
 
 messages:
   kein-recht: "<red>Dazu hast du keine Berechtigung."
   fehler: "<red>Der Befehl ist fehlgeschlagen (Details in der Konsole)."
-  syntax: "<red>Verwendung: /fakename <Spieler> <FakeName> | /fakename list | /fakename info <Spieler> | /fakename reload"
+  syntax: "<red>/fakename <Spieler> <Name> [Dauer] · me <Name> [Dauer] · me off · list [Seite] · info|history <Spieler> · help"
+  hilfe-erweitert: "<gray>Dauer: 30m, 2h30m, 7d oder perm. Eigene Namen: /fakename me <Name> [Dauer] und me off, sofern freigeschaltet. Verlauf: /fakename history <Spieler>. Betrieb: /fakename version und diagnostics."
   syntax-unfake: "<red>Verwendung: /unfakename <Spieler>"
   syntax-info: "<red>Verwendung: /fakename info <Spieler>"
   nie-gesehen: "<red>Spieler '%spieler%' ist auf diesem Server nicht bekannt."
@@ -54,4 +65,19 @@ messages:
   info-mit: "<gold>%spieler% <gray>\u2192 %fake% <gray>(von %von%)"
   info-ohne: "<gray>%spieler% hat keinen Fake-Namen."
   reload-ok: "<green>FakeName-Konfiguration neu geladen."
+  selbst-aus: "<yellow>Eigene Fake-Namen sind auf diesem Server nicht freigeschaltet."
+  selbst-abstand: "<yellow>Du kannst deinen Namen in %sekunden% Sekunden erneut ändern."
+  reserviert: "<red>Der Name %eingabe% ist für das Serverteam reserviert."
+  dauer-fehler: "<red>Ungültige Dauer. Beispiel: 30m, 2h, 1d oder perm."
+  dauer-limit: "<red>Diese Dauer überschreitet die Grenze für eigene Fake-Namen."
+  gespeichert-fehler: "<red>Die Änderung konnte nicht gespeichert werden. Dein bisheriger Name bleibt erhalten; Details stehen im Serverlog."
+  gespeichert: "<green>Der Fake-Name ist gespeichert."
+  abgelaufen: "<yellow>Dein zeitlich begrenzter Fake-Name ist abgelaufen."
+  liste-seite: "<gray>Seite %seite% von %seiten% · %anzahl% aktive Fake-Namen"
+  info-dauer: "<gray>Gültig bis: %ablauf%"
+  historie-kopf: "<gold>Letzte Namensänderungen von %spieler%:"
+  historie-eintrag: "<gray>%zeit% · %vorher% → %nachher% · von %von%"
+  historie-leer: "<gray>Für diesen Spieler gibt es noch keine gespeicherten Änderungen."
+  version: "<gray>FakeName %version% · Paper %paper% · Java %java%"
+  diagnose: "<gray>%anzahl% aktive Namen · %wartend% Speicheraufträge · ProtocolLib: %pakete% · PlaceholderAPI: %papi%"
   hilfe: "<gold>FakeName Befehle:<newline><gray>\u2022 <white>/fakename <Spieler> <Name><gray> - Anzeigenamen setzen (wird als <white>*<Name><gray> gezeigt)<newline><gray>\u2022 <white>/unfakename <Spieler><gray> - zurücksetzen<newline><gray>\u2022 <white>/fakename info <Spieler><gray> - Status zeigen<newline><gray>\u2022 <white>/fakename list<gray> - alle zeigen<newline><gray>\u2022 <white>/fakename reload<gray> - Konfiguration neu laden"

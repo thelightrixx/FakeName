@@ -17,11 +17,11 @@ public final class FakeNameListener implements Listener {
     private static final Logger LOG = LoggerFactory.getLogger(FakeNameListener.class);
 
     private final FakeNameService service;
-    private final Runnable speichereAsync;
+    private final java.util.function.BiConsumer<java.util.UUID, String> namenAktualisieren;
 
-    public FakeNameListener(FakeNameService service, Runnable speichereAsync) {
+    public FakeNameListener(FakeNameService service, java.util.function.BiConsumer<java.util.UUID, String> namenAktualisieren) {
         this.service = Objects.requireNonNull(service, "service");
-        this.speichereAsync = Objects.requireNonNull(speichereAsync, "speichereAsync");
+        this.namenAktualisieren = Objects.requireNonNull(namenAktualisieren, "namenAktualisieren");
     }
 
     @EventHandler(priority = EventPriority.HIGH)
@@ -33,9 +33,8 @@ public final class FakeNameListener implements Listener {
                 return;
             }
             var fake = eintrag.get();
-            if (!fake.echtName().equals(spieler.getName())
-                    && service.aktualisiereEchtNamen(spieler.getUniqueId(), spieler.getName())) {
-                speichereAsync.run();
+            if (!fake.echtName().equals(spieler.getName())) {
+                namenAktualisieren.accept(spieler.getUniqueId(), spieler.getName());
             }
             FakeNameAnwendung.anwenden(spieler, fake.fakeName());
             event.joinMessage(FakeNameAnwendung.mitFakeNamen(event.joinMessage(), spieler.getName(), fake.fakeName()));
