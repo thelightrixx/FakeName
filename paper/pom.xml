@@ -4,7 +4,7 @@
   <parent>
     <groupId>de.lightrixx</groupId>
     <artifactId>fakename-parent</artifactId>
-    <version>v1.2.0</version>
+    <version>v1.2.1</version>
   </parent>
   <artifactId>fakename-paper</artifactId>
   <name>FakeName (Paper)</name>

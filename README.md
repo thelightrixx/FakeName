@@ -1,4 +1,4 @@
-# FakeName v1.2.0
+# FakeName v1.2.1
 
 FakeName gibt Spielern einen anderen Anzeigenamen in Chat und TAB-Liste. Der feste Stern vor dem Namen macht Fake-Namen erkennbar. Echte Minecraft-Namen und UUIDs bleiben erhalten, sodass Befehle wie `/msg Alex` weiter funktionieren.
 
@@ -27,13 +27,15 @@ Mit `/fakename history Alex` liest das Team die letzten Änderungen nach. `faken
 
 Für eigene Namenswahl aktiviere `selbstbedienung.aktiv` und vergib `fakename.self`. Dann sind `/fakename me Baumeister 30m` und `/fakename me off` verfügbar. Änderungsabstand, Vorgabedauer, Höchstdauer und reservierte Namen stehen in der Konfiguration.
 
+Schreibänderungen werden vor dem Ersetzen gegen die Lesegrenze von 16 MiB für `fakenames.yml` geprüft. Eine zu große Änderung lässt den bisherigen Stand und seine Sicherung erhalten.
+
 ## Nachlesen
 
 Das [Handbuch](https://thelightrixx.github.io/FakeName/) erklärt [Befehle](docs/index.html#/befehle), [Namensregeln und Schutzrechte](docs/index.html#/funktionsweise) sowie [Speicherung](docs/index.html#/speicher). Du kannst `docs/index.html` auch offline öffnen.
 
 ## Download und eigener Build
 
-Im [Release v1.2.0](https://github.com/thelightrixx/FakeName/releases/tag/v1.2.0) findest du die JARs und `SHA256SUMS.txt`. Prüfe den Hash der gewählten Datei vor der Installation.
+Im [Release v1.2.1](https://github.com/thelightrixx/FakeName/releases/tag/v1.2.1) findest du die JARs und `SHA256SUMS.txt`. Prüfe den Hash der gewählten Datei vor der Installation.
 
 Zum Bauen brauchst du JDK 25 oder neuer und Python ab 3.10. Unter Windows führt `build_all_jars.bat nobump ci` alle Prüfungen aus und stellt die Ergebnisse in `dist/` bereit. Maven wird gefunden oder als Version 3.9.11 heruntergeladen. Die [Entwicklungsanleitung](docs/index.html#/projektstandard) beschreibt auch den Build unter Linux und macOS. Ein Build erhöht keine Versionsnummer.
 

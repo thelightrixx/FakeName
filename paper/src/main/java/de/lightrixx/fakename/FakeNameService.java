@@ -120,7 +120,7 @@ public final class FakeNameService {
         if (!datei.exists()) { stand = new Stand(Map.of(), List.of()); return; }
         try {
             if (Files.size(datei.toPath()) > 16 * 1024 * 1024) throw new IOException("Namensdatei ist größer als 16 MiB.");
-            var yaml = new YamlConfiguration();
+            var yaml = new YamlConfiguration(); yaml.options().codePointLimit(16 * 1024 * 1024);
             String content = Files.readString(datei.toPath(), StandardCharsets.UTF_8);
             var options = new org.yaml.snakeyaml.LoaderOptions(); options.setAllowDuplicateKeys(false); options.setCodePointLimit(16 * 1024 * 1024);
             new org.yaml.snakeyaml.Yaml(new org.yaml.snakeyaml.constructor.SafeConstructor(options)).load(content);
@@ -173,10 +173,12 @@ public final class FakeNameService {
             yaml.set(p + ".zeit", e.gesetztAm()); if (e.ablauf() > 0) yaml.set(p + ".ablauf", e.ablauf());
         }
         yaml.set("verlauf", state.verlauf().stream().map(e -> Map.of("spieler", e.spieler().toString(), "echt", e.echt(), "vorher", e.vorher(), "nachher", e.nachher(), "von", e.von(), "zeit", e.zeit())).toList());
+        byte[] content = yaml.saveToString().getBytes(StandardCharsets.UTF_8);
+        if (content.length > 16 * 1024 * 1024) throw new IOException("Namensdatei würde größer als 16 MiB; bisheriger Stand und Sicherung bleiben erhalten.");
         var target = datei.toPath().toAbsolutePath().normalize(); Files.createDirectories(target.getParent());
         var temporary = Files.createTempFile(target.getParent(), "fakenames-", ".tmp");
         try {
-            Files.writeString(temporary, yaml.saveToString(), StandardCharsets.UTF_8, StandardOpenOption.WRITE, StandardOpenOption.TRUNCATE_EXISTING, StandardOpenOption.SYNC);
+            Files.write(temporary, content, StandardOpenOption.WRITE, StandardOpenOption.TRUNCATE_EXISTING, StandardOpenOption.SYNC);
             if (Files.exists(target)) Files.copy(target, target.resolveSibling(target.getFileName() + ".bak"), StandardCopyOption.REPLACE_EXISTING);
             try { Files.move(temporary, target, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING); }
             catch (AtomicMoveNotSupportedException failure) {
