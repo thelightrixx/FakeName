@@ -3,12 +3,12 @@ aktiviert: true
 beim-start-pruefen: true
 intervall-minuten: 60
 # Es werden ausschließlich stabile Releases des eigenen GitHub-Repositories verwendet.
-# Diese Datei separat mit /fakename update reload neu laden.
+# /fakename reload prüft auch diese Datei vor der gemeinsamen Übernahme.
 nachrichten:
   prefix: '<dark_gray>[</dark_gray><#ac8bed>FakeName</#ac8bed><dark_gray>]</dark_gray> '
   kein-recht: '<red>Dazu fehlt dir das Update-Recht.</red>'
   status: '<gray>Stand: <state> · Installiert: <current> · Verfügbar: <available> · Vorbereitet: <staged></gray>'
-  hilfe: '<gray><command> update check|status|apply confirm|reload</gray>'
+  hilfe: '<gray><command> update check|status|apply confirm</gray>'
   deaktiviert: '<yellow>Die Updatefunktion ist in config/updates.yml ausgeschaltet.</yellow>'
   neu-geladen: '<green>Update-Einstellungen und Texte neu geladen.</green>'
   reload-fehler: '<red>Die Update-Datei ist ungültig. Bisherige Werte gelten weiter; Einzelheiten stehen im Serverlog.</red>'

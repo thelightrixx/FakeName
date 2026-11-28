@@ -41,9 +41,9 @@ selbstbedienung:
 messages:
   kein-recht: "<red>Dazu hast du keine Berechtigung."
   fehler: "<red>Der Befehl ist fehlgeschlagen (Details in der Konsole)."
-  syntax: "<red>/fakename <Spieler> <Name> [Dauer] · me <Name> [Dauer] · me off · list [Seite] · info|history <Spieler> · help"
+  syntax: "<red>/fakename set <Spieler> <Name> [Dauer] · me <Name> [Dauer] · me off · list [Seite] · info|history <Spieler> · help"
   hilfe-erweitert: "<gray>Dauer: 30m, 2h30m, 7d oder perm. Eigene Namen: /fakename me <Name> [Dauer] und me off, sofern freigeschaltet. Verlauf: /fakename history <Spieler>. Betrieb: /fakename version und diagnostics."
-  syntax-unfake: "<red>Verwendung: /unfakename <Spieler>"
+  syntax-unfake: "<red>Verwendung: /fakename clear <Spieler>"
   syntax-info: "<red>Verwendung: /fakename info <Spieler>"
   nie-gesehen: "<red>Spieler '%spieler%' ist auf diesem Server nicht bekannt."
   ungueltig-leer: "<red>Bitte einen Fake-Namen angeben (Buchstaben, Zahlen, _)."
@@ -80,4 +80,25 @@ messages:
   historie-leer: "<gray>Für diesen Spieler gibt es noch keine gespeicherten Änderungen."
   version: "<gray>FakeName %version% · Paper %paper% · Java %java%"
   diagnose: "<gray>%anzahl% aktive Namen · %wartend% Speicheraufträge · ProtocolLib: %pakete% · PlaceholderAPI: %papi%"
-  hilfe: "<gold>FakeName Befehle:<newline><gray>\u2022 <white>/fakename <Spieler> <Name><gray> - Anzeigenamen setzen (wird als <white>*<Name><gray> gezeigt)<newline><gray>\u2022 <white>/unfakename <Spieler><gray> - zurücksetzen<newline><gray>\u2022 <white>/fakename info <Spieler><gray> - Status zeigen<newline><gray>\u2022 <white>/fakename list<gray> - alle zeigen<newline><gray>\u2022 <white>/fakename reload<gray> - Konfiguration neu laden"
+  hilfe: "<gold>FakeName Befehle:<newline><gray>\u2022 <white>/fakename set <Spieler> <Name><gray> - Anzeigenamen setzen (wird als <white>*<Name><gray> gezeigt)<newline><gray>\u2022 <white>/fakename clear <Spieler><gray> - zurücksetzen<newline><gray>\u2022 <white>/fakename info <Spieler><gray> - Status zeigen<newline><gray>\u2022 <white>/fakename list<gray> - alle zeigen<newline><gray>\u2022 <white>/fakename reload<gray> - Konfiguration neu laden"
+
+  # Gemeinsame Befehlsoberfläche
+  standard-kopf: '<white>%befehl%</white> <gray>· Befehle · Seite %seite%/%seiten%</gray>'
+  standard-fuss: '<gray>Weitere Seiten: <white>%befehl% [Seite]</white> · %seiten% Seite(n). Details und Argumente per TAB.</gray>'
+  standard-leer: '<gray>Für deine Rechte sind keine Befehle verfügbar.</gray>'
+  standard-syntax: '<yellow>Verwendung: %befehl%</yellow>'
+  standard-seite: '<yellow>Gültige Seiten: 1–%seiten%. Verwendung: %befehl%</yellow>'
+  standard-unbekannt: '<red>Unbekannter Unterbefehl: %eingabe%.</red> <gray>Hilfe: %befehl%</gray>'
+  standard-kein-recht: '<red>Dafür fehlt dir die Berechtigung.</red>'
+  standard-nur-spieler: '<red>Diesen Befehl kannst du nur im Spiel ausführen.</red>'
+  standard-help: '<gray>• <green>%befehl%</green> <dark_gray>–</dark_gray> Erlaubte Befehle und ihre Verwendung anzeigen.</gray>'
+  standard-version: '<gray>• <green>%befehl%</green> <dark_gray>–</dark_gray> Installierte Plugin-Version anzeigen.</gray>'
+  standard-set: '<gray>• <green>%befehl%</green> <dark_gray>–</dark_gray> Einen Fake-Namen mit verpflichtendem Stern setzen.</gray>'
+  standard-clear: '<gray>• <green>%befehl%</green> <dark_gray>–</dark_gray> Den echten Anzeigenamen wiederherstellen.</gray>'
+  standard-me: '<gray>• <green>%befehl%</green> <dark_gray>–</dark_gray> Den eigenen Fake-Namen ändern, wenn die Selbstbedienung aktiv ist.</gray>'
+  standard-list: '<gray>• <green>%befehl%</green> <dark_gray>–</dark_gray> Aktive Fake-Namen auflisten.</gray>'
+  standard-info: '<gray>• <green>%befehl%</green> <dark_gray>–</dark_gray> Den gespeicherten Fake-Namen eines Spielers prüfen.</gray>'
+  standard-history: '<gray>• <green>%befehl%</green> <dark_gray>–</dark_gray> Gespeicherte Namensänderungen eines Spielers anzeigen.</gray>'
+  standard-reload: '<gray>• <green>%befehl%</green> <dark_gray>–</dark_gray> Konfiguration nach vollständiger Prüfung neu laden.</gray>'
+  standard-diagnostics: '<gray>• <green>%befehl%</green> <dark_gray>–</dark_gray> Betriebszustand und Anbindungen prüfen.</gray>'
+  standard-update: '<gray>• <green>%befehl%</green> <dark_gray>–</dark_gray> Updates prüfen und für den nächsten Start vorbereiten.</gray>'

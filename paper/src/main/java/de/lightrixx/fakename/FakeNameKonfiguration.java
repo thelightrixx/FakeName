@@ -94,7 +94,7 @@ public final class FakeNameKonfiguration {
             LOG.warn("Fehlender messages-Key '{}' in config.yml, nutze Fallback-Text.", schluessel);
             return STANDARD_NACHRICHT;
         }
-        String wert = konfiguration.getString("messages." + schluessel, STANDARD_NACHRICHT);
+        String wert = konfiguration.getString("messages." + schluessel);
         if (wert == null || wert.isBlank()) {
             String eingebaut = eingebauteNachricht(schluessel);
             return eingebaut != null ? eingebaut : STANDARD_NACHRICHT;
@@ -110,8 +110,8 @@ public final class FakeNameKonfiguration {
             case "kein-recht" -> "<red>Dazu hast du keine Berechtigung.";
             case "fehler" -> "<red>Der Befehl ist fehlgeschlagen (Details in der Konsole).";
             case "syntax" ->
-                    "<red>Verwendung: /fakename <Spieler> <FakeName> | /fakename list | /fakename info <Spieler> | /fakename reload";
-            case "syntax-unfake" -> "<red>Verwendung: /unfakename <Spieler>";
+                    "<red>Verwendung: /fakename set <Spieler> <FakeName> | /fakename list | /fakename info <Spieler> | /fakename reload";
+            case "syntax-unfake" -> "<red>Verwendung: /fakename clear <Spieler>";
             case "syntax-info" -> "<red>Verwendung: /fakename info <Spieler>";
             case "nie-gesehen" -> "<red>Spieler '%spieler%' ist auf diesem Server nicht bekannt.";
             case "ungueltig-leer" -> "<red>Bitte einen Fake-Namen angeben (Buchstaben, Zahlen, _).";
@@ -135,7 +135,7 @@ public final class FakeNameKonfiguration {
             case "info-ohne" -> "<gray>%spieler% hat keinen Fake-Namen.";
             case "reload-ok" -> "<green>FakeName-Konfiguration neu geladen.";
             case "hilfe" ->
-                    "<gold>FakeName Befehle:<newline><gray>\u2022 <white>/fakename <Spieler> <Name><gray> - Anzeigenamen setzen (wird als <white>*<Name><gray> gezeigt)<newline><gray>\u2022 <white>/unfakename <Spieler><gray> - zurücksetzen<newline><gray>\u2022 <white>/fakename info <Spieler><gray> - Status zeigen<newline><gray>\u2022 <white>/fakename list<gray> - alle zeigen<newline><gray>\u2022 <white>/fakename reload<gray> - Konfiguration neu laden";
+                    "<gold>FakeName Befehle:<newline><gray>\u2022 <white>/fakename set <Spieler> <Name><gray> - Anzeigenamen setzen (wird als <white>*<Name><gray> gezeigt)<newline><gray>\u2022 <white>/fakename clear <Spieler><gray> - zurücksetzen<newline><gray>\u2022 <white>/fakename info <Spieler><gray> - Status zeigen<newline><gray>\u2022 <white>/fakename list<gray> - alle zeigen<newline><gray>\u2022 <white>/fakename reload<gray> - Konfiguration neu laden";
             default -> null;
         };
     }

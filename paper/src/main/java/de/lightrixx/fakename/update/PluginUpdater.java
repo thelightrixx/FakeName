@@ -22,10 +22,10 @@ public final class PluginUpdater {
     private volatile UpdateEinstellungen config;
     private volatile long generation;
     private volatile boolean beendet;
-    private Optional<GithubUpdates.Release> verfuegbar = Optional.empty();
-    private long geprueftAm;
-    private String zustand = "ungeprüft";
-    private String vorbereitet = "–";
+    private volatile Optional<GithubUpdates.Release> verfuegbar = Optional.empty();
+    private volatile long geprueftAm;
+    private volatile String zustand = "ungeprüft";
+    private volatile String vorbereitet = "–";
     private BukkitTask timer;
 
     public static PluginUpdater starten(JavaPlugin plugin, Path original, String befehl, String recht) {
@@ -68,6 +68,21 @@ public final class PluginUpdater {
         timer = plugin.getServer().getScheduler().runTaskTimer(plugin, () -> pruefen(null), start && config.beimStart() ? 100 : intervall, intervall);
     }
 
+    public UpdateEinstellungen vorbereiten() {
+        return UpdateEinstellungen.laden(plugin);
+    }
+
+    /** Erst nach erfolgreicher Prüfung sämtlicher Plugin-Dateien übernehmen. */
+    public synchronized void uebernehmen(UpdateEinstellungen neu) {
+        if (beendet) return;
+        config = Objects.requireNonNull(neu);
+        generation++;
+        verfuegbar = Optional.empty();
+        geprueftAm = 0;
+        zustand = vorbereitet.equals("–") ? "ungeprüft" : "vorbereitet";
+        planen(false);
+    }
+
     public void befehl(CommandSender sender, String[] args) {
         if (!sender.hasPermission(recht)) { senden(sender, "kein-recht"); return; }
         String aktion = args.length == 0 ? "status" : args[0].toLowerCase(Locale.ROOT);
@@ -76,9 +91,8 @@ public final class PluginUpdater {
             senden(sender, "hilfe");
         } else if (aktion.equals("reload") && args.length == 1) {
             try {
-                var neu = UpdateEinstellungen.laden(plugin);
-                synchronized (this) { generation++; config = neu; }
-                verfuegbar = Optional.empty(); zustand = "ungeprüft"; planen(false); senden(sender, "neu-geladen");
+                uebernehmen(vorbereiten());
+                senden(sender, "neu-geladen");
             } catch (IllegalArgumentException fehler) { plugin.getSLF4JLogger().warn("Update-Reload abgebrochen. Die bisherigen Werte bleiben aktiv.", fehler); senden(sender, "reload-fehler"); }
         } else if (aktion.equals("check") && args.length == 1) pruefen(sender);
         else if (aktion.equals("apply") && args.length == 2 && args[1].equalsIgnoreCase("confirm")) anwenden(sender);
@@ -125,12 +139,17 @@ public final class PluginUpdater {
     }
 
     private <T> void einreichen(CommandSender sender, Callable<T> arbeit, java.util.function.Consumer<T> danach) {
+        long stand = generation;
         try {
             auftraege.execute(() -> {
                 T ergebnis;
                 try { ergebnis = arbeit.call(); }
-                catch (Exception fehler) { rueckmeldung(() -> { laeuft.set(false); fehlgeschlagen(sender, fehler); }); return; }
-                rueckmeldung(() -> { laeuft.set(false); danach.accept(ergebnis); });
+                catch (Exception fehler) { rueckmeldung(() -> {
+                    synchronized (this) { laeuft.set(false); if (stand == generation) fehlgeschlagen(sender, fehler); }
+                }); return; }
+                rueckmeldung(() -> {
+                    synchronized (this) { laeuft.set(false); if (stand == generation) danach.accept(ergebnis); }
+                });
             });
         } catch (RejectedExecutionException fehler) { laeuft.set(false); fehlgeschlagen(sender, fehler); }
     }
@@ -155,7 +174,7 @@ public final class PluginUpdater {
 
     public List<String> vorschlaege(CommandSender sender, String[] args) {
         if (!sender.hasPermission(recht)) return List.of();
-        if (args.length == 1) return List.of("status", "check", "apply", "reload").stream().filter(s -> s.startsWith(args[0].toLowerCase(Locale.ROOT))).toList();
+        if (args.length == 1) return List.of("status", "check", "apply").stream().filter(s -> s.startsWith(args[0].toLowerCase(Locale.ROOT))).toList();
         if (args.length == 2 && args[0].equalsIgnoreCase("apply") && "confirm".startsWith(args[1].toLowerCase(Locale.ROOT))) return List.of("confirm");
         return List.of();
     }

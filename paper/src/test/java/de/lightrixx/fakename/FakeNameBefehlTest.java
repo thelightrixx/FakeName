@@ -40,6 +40,33 @@ class FakeNameBefehlTest {
         root = mock(Command.class); when(root.getName()).thenReturn("fakename");
     }
     private void execute(String... args) { command.onCommand(player, root, "fakename", args); }
+    @Test void gemeinsameHilfeRendertBefehleUndSeitenMitDenKonfiguriertenPlatzhaltern() {
+        when(player.hasPermission("fakename.help")).thenReturn(true);
+        var familie = de.lightrixx.fakename.command.FamilienBefehle.verbinden(command, command,
+                (sender, key, werte) -> command.sende(sender, key, werte));
+        familie.onCommand(player, root, "fname", new String[0]);
+        var messages = org.mockito.ArgumentCaptor.forClass(net.kyori.adventure.text.Component.class);
+        verify(player, atLeastOnce()).sendMessage(messages.capture());
+        String text = String.join("\n", messages.getAllValues().stream()
+                .map(net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer.plainText()::serialize).toList());
+        assertTrue(text.contains("/fakename help [Seite]"), text);
+        assertTrue(text.contains("Seite 1/1"), text);
+        for (String key : List.of("befehl", "seite", "seiten", "eingabe")) {
+            assertFalse(text.contains("<" + key + ">"), text);
+            assertFalse(text.contains("%" + key + "%"), text);
+        }
+    }
+    @Test void expliziteSetUndClearUnterbefehleErhaltenIdentitaetUndSpeicherung() {
+        when(player.hasPermission("fakename.set")).thenReturn(true);
+        when(player.hasPermission("fakename.clear")).thenReturn(true);
+        execute("set", "Alex", "Maskiert", "30m");
+        assertEquals("Maskiert", service.eintrag(player.getUniqueId()).orElseThrow().fakeName());
+        execute("clear", "Alex", "zu-viel");
+        assertTrue(service.eintrag(player.getUniqueId()).isPresent());
+        execute("clear", "Alex");
+        assertTrue(service.eintrag(player.getUniqueId()).isEmpty());
+        assertEquals(2, service.verlauf(player.getUniqueId()).size());
+    }
     @Test void selbstbedienungBrauchtFreischaltungRechtErlaubtenNamenUndDauer() throws Exception {
         when(player.hasPermission("fakename.self")).thenReturn(false); execute("me", "Maskiert"); assertTrue(service.alle().isEmpty());
         when(player.hasPermission("fakename.self")).thenReturn(true);
@@ -54,11 +81,11 @@ class FakeNameBefehlTest {
     }
     @Test void administrativerZugriffAchtetAufExemptUndBestaetigtKeinenSchreibfehler() throws Exception {
         when(player.hasPermission("fakename.set")).thenReturn(true); when(player.hasPermission("fakename.exempt")).thenReturn(true);
-        execute("Alex", "Maskiert", "1h"); assertTrue(service.alle().isEmpty());
+        execute("set", "Alex", "Maskiert", "1h"); assertTrue(service.alle().isEmpty());
         when(player.hasPermission("fakename.override")).thenReturn(true);
-        execute("Alex", "Maskiert", "1h"); assertEquals(1, service.alle().size());
+        execute("set", "Alex", "Maskiert", "1h"); assertEquals(1, service.alle().size());
         var backup = directory.resolve("fakenames.yml.bak"); Files.deleteIfExists(backup); Files.createDirectory(backup); Files.writeString(backup.resolve("block"), "Schreibfehler");
-        execute("Alex", "Anderer", "1h"); assertEquals("Maskiert", service.eintrag(player.getUniqueId()).orElseThrow().fakeName());
+        execute("set", "Alex", "Anderer", "1h"); assertEquals("Maskiert", service.eintrag(player.getUniqueId()).orElseThrow().fakeName());
         assertEquals(1, service.verlauf(player.getUniqueId()).size());
     }
 }

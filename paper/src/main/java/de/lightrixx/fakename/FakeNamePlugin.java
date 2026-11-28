@@ -78,6 +78,10 @@ public final class FakeNamePlugin extends JavaPlugin {
             unfakename.setTabCompleter(befehl);
         }
         updater = de.lightrixx.fakename.update.PluginUpdater.starten(this, getFile().toPath(), "fakename", "fakename.update");
+        de.lightrixx.fakename.command.FamilienBefehle.registrieren(this,
+                (sender, key, werte) -> befehl.sende(sender, key, werte),
+                (sender, recht) -> sender.hasPermission(recht)
+                        && (!recht.equals("fakename.self") || konfiguration.selbstbedienung()));
         registrierePlatzhalter(dienst);
         this.nametagSpufer = starteNametagSpoofing(konfig, dienst);
         for (Player online : getServer().getOnlinePlayers()) {
@@ -170,7 +174,9 @@ public final class FakeNamePlugin extends JavaPlugin {
     boolean platzhalterAktiv() { return papiExpansion != null; }
 
     void konfigurationNeuLaden() {
+        var nextUpdates = updater == null ? null : updater.vorbereiten();
         konfiguration.laden();
+        if (nextUpdates != null) updater.uebernehmen(nextUpdates);
         if (nametagSpufer != null) { nametagSpufer.stoppen(); nametagSpufer = null; }
         nametagSpufer = starteNametagSpoofing(konfiguration, service);
         for (Player player : getServer().getOnlinePlayers()) anzeigeAktualisieren(player.getUniqueId());

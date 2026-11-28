@@ -38,8 +38,24 @@ public final class FakeNameBefehl implements TabExecutor {
             String sub = args.length == 0 ? "help" : args[0].toLowerCase(Locale.ROOT);
             switch (sub) {
                 case "help" -> { sende(sender, "hilfe"); sende(sender, "hilfe-erweitert"); }
-                case "version" -> sende(sender, "version", Map.of("version", plugin.getPluginMeta().getVersion(), "paper", plugin.getServer().getMinecraftVersion(), "java", Integer.toString(Runtime.version().feature())));
+                case "version" -> {
+                    if (args.length != 1) { sende(sender, "syntax"); break; }
+                    sende(sender, "version", Map.of("version", plugin.getPluginMeta().getVersion(), "paper", plugin.getServer().getMinecraftVersion(), "java", Integer.toString(Runtime.version().feature())));
+                }
+                case "set" -> {
+                    if (!recht(sender, "fakename.set")) return true;
+                    if (args.length < 3 || args.length > 4) { sende(sender, "syntax"); break; }
+                    var ziel = ziel(sender, args[1]);
+                    if (ziel != null) setzen(sender, ziel, args[2], args.length == 4 ? args[3] : "perm", false);
+                }
+                case "clear" -> {
+                    if (!recht(sender, "fakename.clear")) return true;
+                    if (args.length != 2) { sende(sender, "syntax-unfake"); break; }
+                    var ziel = ziel(sender, args[1]);
+                    if (ziel != null) entfernen(sender, ziel, false);
+                }
                 case "diagnostics" -> {
+                    if (args.length != 1) { sende(sender, "syntax"); break; }
                     if (recht(sender, "fakename.diagnostics")) sende(sender, "diagnose", Map.of("anzahl", Integer.toString(service.alle().size()), "wartend", Integer.toString(auftraege.wartend()), "pakete", Boolean.toString(plugin.paketeAktiv()), "papi", Boolean.toString(plugin.platzhalterAktiv())));
                 }
                 case "reload" -> {
@@ -63,12 +79,7 @@ public final class FakeNameBefehl implements TabExecutor {
                     if (args[1].equalsIgnoreCase("off")) { if (args.length != 2) sende(sender, "syntax"); else entfernen(sender, ziel, true); }
                     else setzen(sender, ziel, args[1], args.length == 3 ? args[2] : konfiguration.selbstDauer(), true);
                 }
-                default -> {
-                    if (!recht(sender, "fakename.set")) return true;
-                    if (args.length < 2 || args.length > 3) { sende(sender, "syntax"); break; }
-                    var ziel = ziel(sender, args[0]);
-                    if (ziel != null) setzen(sender, ziel, args[1], args.length == 3 ? args[2] : "perm", false);
-                }
+                default -> sende(sender, "syntax");
             }
         } catch (NumberFormatException failure) { sende(sender, "syntax"); }
         catch (IllegalArgumentException failure) { sende(sender, "dauer-fehler"); }
@@ -168,7 +179,7 @@ public final class FakeNameBefehl implements TabExecutor {
 
     private boolean recht(CommandSender sender, String right) { if (sender.hasPermission(right)) return true; sende(sender, "kein-recht"); return false; }
     private void sende(CommandSender sender, String key) { sende(sender, key, Map.of()); }
-    private void sende(CommandSender sender, String key, Map<String, String> values) { sender.sendMessage(MiniMessageTexte.mitPrefix(konfiguration.prefix(), konfiguration.nachricht(key), values, Set.of())); }
+    void sende(CommandSender sender, String key, Map<String, String> values) { sender.sendMessage(MiniMessageTexte.mitPrefix(konfiguration.prefix(), konfiguration.nachricht(key), values, Set.of())); }
     private Ziel ziel(CommandSender sender, String name) {
         var result = findeZiel(name);
         if (result == null) sende(sender, "nie-gesehen", Map.of("spieler", name));
@@ -191,15 +202,17 @@ public final class FakeNameBefehl implements TabExecutor {
             if (args.length == 1 && sender.hasPermission("fakename.clear")) service.alle().values().forEach(e -> names.add(e.echtName()));
         } else if (args.length == 1) {
             names.addAll(List.of("help", "version"));
-            if (sender.hasPermission("fakename.set")) plugin.getServer().getOnlinePlayers().forEach(p -> names.add(p.getName()));
+            if (sender.hasPermission("fakename.set")) names.add("set");
+            if (sender.hasPermission("fakename.clear")) names.add("clear");
             if (sender.hasPermission("fakename.list")) names.addAll(List.of("list", "info"));
             if (sender.hasPermission("fakename.history")) names.add("history");
             if (sender.hasPermission("fakename.self") && konfiguration.selbstbedienung()) names.add("me");
             for (String value : List.of("reload", "diagnostics")) if (sender.hasPermission("fakename." + value)) names.add(value);
-        } else if (args.length == 2 && List.of("info", "history").contains(args[0].toLowerCase(Locale.ROOT)) && sender.hasPermission(args[0].equalsIgnoreCase("history") ? "fakename.history" : "fakename.list")) {
+        } else if (args.length == 2 && List.of("set", "clear", "info", "history").contains(args[0].toLowerCase(Locale.ROOT)) && sender.hasPermission(switch (args[0].toLowerCase(Locale.ROOT)) { case "set" -> "fakename.set"; case "clear" -> "fakename.clear"; case "history" -> "fakename.history"; default -> "fakename.list"; })) {
             service.alle().values().forEach(e -> names.add(e.echtName()));
             plugin.getServer().getOnlinePlayers().forEach(p -> names.add(p.getName()));
-        } else if (args.length == 3 && (sender.hasPermission("fakename.set") || (args[0].equalsIgnoreCase("me") && sender.hasPermission("fakename.self")))) names.addAll(List.of("30m", "2h", "1d", "perm"));
+        } else if ((args.length == 4 && args[0].equalsIgnoreCase("set") && sender.hasPermission("fakename.set"))
+                || (args.length == 3 && args[0].equalsIgnoreCase("me") && sender.hasPermission("fakename.self") && konfiguration.selbstbedienung())) names.addAll(List.of("30m", "2h", "1d", "perm"));
         String prefix = args.length == 0 ? "" : args[args.length - 1].toLowerCase(Locale.ROOT);
         return names.stream().filter(s -> s.toLowerCase(Locale.ROOT).startsWith(prefix)).sorted(String.CASE_INSENSITIVE_ORDER).toList();
     }
