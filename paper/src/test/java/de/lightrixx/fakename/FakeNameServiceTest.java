@@ -98,7 +98,7 @@ class FakeNameServiceTest {
     }
 
     @Test
-    void ungueltigeEintraegeWerdenBeimLadenUebersprungen(@TempDir File ordner) throws Exception {
+    void ungueltigeEintraegeErhaltenDateiUndBisherigeNamen(@TempDir File ordner) throws Exception {
         var datei = new File(ordner, "fakenames.yml");
         var gueltig = UUID.randomUUID();
         String inhalt = "fakes:\n"
@@ -119,9 +119,50 @@ class FakeNameServiceTest {
                 + "    zeit: 1\n";
         Files.writeString(datei.toPath(), inhalt, StandardCharsets.UTF_8);
         var service = new FakeNameService(datei);
-        service.laden();
+        var vorhanden = UUID.randomUUID();
+        service.setzen(vorhanden, "Steve", "TestName", "Admin", Set.of(), true);
+        assertThrows(IllegalStateException.class, service::laden);
         assertEquals(1, service.alle().size());
-        assertTrue(service.eintrag(gueltig).isPresent());
+        assertTrue(service.eintrag(vorhanden).isPresent());
+        assertFalse(service.eintrag(gueltig).isPresent());
+        assertEquals(inhalt, Files.readString(datei.toPath()));
+    }
+
+    @Test
+    void beschaedigteDateiFuehrtNichtZuEinerLeerenListe(@TempDir File ordner) throws Exception {
+        var datei = new File(ordner, "fakenames.yml");
+        var service = new FakeNameService(datei);
+        var uuid = UUID.randomUUID();
+        service.setzen(uuid, "Alex", "Held", "Admin", Set.of(), true);
+        String defekt = "fakes: [unterbrochen";
+        Files.writeString(datei.toPath(), defekt);
+        assertThrows(IllegalStateException.class, service::laden);
+        assertTrue(service.eintrag(uuid).isPresent());
+        assertEquals(defekt, Files.readString(datei.toPath()));
+    }
+
+    @Test
+    void sichertVorgaengerUndErhaeltDateiBeiSchreibfehler(@TempDir File ordner) throws Exception {
+        var datei = new File(ordner, "fakenames.yml");
+        var service = new FakeNameService(datei);
+        var uuid = UUID.randomUUID();
+        service.setzen(uuid, "Alex", "Held", "Admin", Set.of(), true);
+        assertTrue(service.speichern());
+        String vorher = Files.readString(datei.toPath());
+        service.entfernen(uuid);
+        assertTrue(service.speichern());
+        var backup = new File(ordner, "fakenames.yml.bak").toPath();
+        assertEquals(vorher, Files.readString(backup));
+        Files.delete(backup);
+        Files.createDirectory(backup);
+        Files.writeString(backup.resolve("block"), "Schreibfehler");
+        String gespeichert = Files.readString(datei.toPath());
+        service.setzen(uuid, "Alex", "Neu", "Admin", Set.of(), true);
+        assertFalse(service.speichern());
+        assertEquals(gespeichert, Files.readString(datei.toPath()));
+        try (var entries = Files.list(ordner.toPath())) {
+            assertTrue(entries.noneMatch(path -> path.toString().endsWith(".tmp")));
+        }
     }
 
     @Test

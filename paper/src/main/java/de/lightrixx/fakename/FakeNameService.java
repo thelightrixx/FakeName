@@ -6,6 +6,10 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.File;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.AtomicMoveNotSupportedException;
+import java.nio.file.StandardCopyOption;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -35,7 +39,7 @@ public final class FakeNameService {
             }
             if (FakeNameValidator.pruefen(fakeName, FakeNameValidator.STANDARD_MIN,
                     FakeNameValidator.STANDARD_MAX).isPresent()) {
-                throw new IllegalArgumentException("fakeName ist ungueltig: " + fakeName);
+                throw new IllegalArgumentException("fakeName ist ungültig: " + fakeName);
             }
         }
 
@@ -123,24 +127,34 @@ public final class FakeNameService {
     }
 
     public synchronized void laden() {
-        fakes.clear();
-        if (!datei.isFile()) {
+        if (!datei.exists()) {
+            fakes.clear();
             return;
         }
         YamlConfiguration yaml = new YamlConfiguration();
         try {
             yaml.load(datei);
         } catch (Exception e) {
-            LOG.warn("fakenames.yml konnte nicht geladen werden (starte mit leerer Liste).", e);
-            return;
+            throw new IllegalStateException("fakenames.yml konnte nicht geladen werden. Die Datei bleibt erhalten.", e);
         }
         ConfigurationSection sektion = yaml.getConfigurationSection("fakes");
         if (sektion == null) {
+            if (!yaml.getKeys(false).isEmpty()) {
+                throw new IllegalStateException("In fakenames.yml fehlt der Abschnitt fakes. Die Datei bleibt erhalten.");
+            }
+            fakes.clear();
             return;
         }
+        Map<UUID, Eintrag> geladen = new LinkedHashMap<>();
         for (String schluessel : sektion.getKeys(false)) {
             try {
                 UUID uuid = UUID.fromString(schluessel);
+                String basis = "fakes." + schluessel;
+                if (!uuid.toString().equalsIgnoreCase(schluessel) || !yaml.isConfigurationSection(basis)
+                        || !yaml.isString(basis + ".echt") || !yaml.isString(basis + ".fake")
+                        || (yaml.contains(basis + ".zeit") && !yaml.isLong(basis + ".zeit") && !yaml.isInt(basis + ".zeit"))) {
+                    throw new IllegalArgumentException("Ungültige Felder: " + schluessel);
+                }
                 String echt = yaml.getString("fakes." + schluessel + ".echt", "");
                 String fake = yaml.getString("fakes." + schluessel + ".fake", "");
                 String von = yaml.getString("fakes." + schluessel + ".von", "Konsole");
@@ -148,16 +162,15 @@ public final class FakeNameService {
                 if (echt == null || echt.isBlank() || fake == null
                         || FakeNameValidator.pruefen(fake, FakeNameValidator.STANDARD_MIN,
                                 FakeNameValidator.STANDARD_MAX).isPresent()) {
-                    LOG.warn("Ungueltiger FakeName-Eintrag '{}' wird uebersprungen.", schluessel);
-                    continue;
+                    throw new IllegalArgumentException("Ungültiger Name: " + schluessel);
                 }
-                fakes.put(uuid, new Eintrag(uuid, echt, fake, von == null ? "Konsole" : von, zeit));
+                geladen.put(uuid, new Eintrag(uuid, echt, fake, von == null ? "Konsole" : von, zeit));
             } catch (IllegalArgumentException e) {
-                LOG.warn("Ungueltiger FakeName-Eintrag '{}' wird uebersprungen.", schluessel);
-            } catch (Exception e) {
-                LOG.warn("FakeName-Eintrag '{}' konnte nicht gelesen werden.", schluessel, e);
+                throw new IllegalStateException("Ungültiger Eintrag in fakenames.yml: " + schluessel + ". Datei und bisherige Namen bleiben erhalten.", e);
             }
         }
+        fakes.clear();
+        fakes.putAll(geladen);
         LOG.info("{} Fake-Namen geladen.", fakes.size());
     }
 
@@ -175,7 +188,23 @@ public final class FakeNameService {
                 yaml.set(basis + ".von", eintrag.gesetztVon());
                 yaml.set(basis + ".zeit", eintrag.gesetztAm());
             }
-            yaml.save(datei);
+            var ziel = datei.toPath().toAbsolutePath().normalize();
+            Files.createDirectories(ziel.getParent());
+            var temporaer = Files.createTempFile(ziel.getParent(), "fakenames-", ".tmp");
+            try {
+                Files.writeString(temporaer, yaml.saveToString(), StandardCharsets.UTF_8);
+                if (Files.exists(ziel)) {
+                    Files.copy(ziel, ziel.resolveSibling(ziel.getFileName() + ".bak"), StandardCopyOption.REPLACE_EXISTING);
+                }
+                try {
+                    Files.move(temporaer, ziel, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+                } catch (AtomicMoveNotSupportedException failure) {
+                    LOG.warn("Atomarer Dateiersatz ist für {} nicht verfügbar; verwende die gesicherte Vorgängerdatei.", ziel);
+                    Files.move(temporaer, ziel, StandardCopyOption.REPLACE_EXISTING);
+                }
+            } finally {
+                Files.deleteIfExists(temporaer);
+            }
             return true;
         } catch (Exception e) {
             LOG.warn("fakenames.yml konnte nicht gespeichert werden.", e);

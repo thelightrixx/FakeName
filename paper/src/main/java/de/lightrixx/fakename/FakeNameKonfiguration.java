@@ -7,6 +7,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.Objects;
+import java.io.File;
 
 public final class FakeNameKonfiguration {
 
@@ -24,15 +25,11 @@ public final class FakeNameKonfiguration {
     public void laden() {
         try {
             plugin.saveDefaultConfig();
+            var geladen = new YamlConfiguration();
+            geladen.load(new File(plugin.getDataFolder(), "config.yml"));
+            konfiguration = geladen;
         } catch (Exception e) {
-            LOG.warn("Standard-config.yml konnte nicht angelegt werden.", e);
-        }
-        try {
-            plugin.reloadConfig();
-            konfiguration = plugin.getConfig();
-        } catch (Exception e) {
-            LOG.warn("config.yml konnte nicht geladen werden, nutze eingebaute Standards.", e);
-            konfiguration = new YamlConfiguration();
+            throw new IllegalStateException("config.yml konnte nicht geladen werden. Die bisherigen Einstellungen gelten weiter.", e);
         }
         if (maxLaenge() < minLaenge()) {
             LOG.warn("regeln.max-laenge ist kleiner als regeln.min-laenge, nutze min-laenge als Maximum.");
@@ -73,17 +70,17 @@ public final class FakeNameKonfiguration {
                     "<red>Verwendung: /fakename <Spieler> <FakeName> | /fakename list | /fakename info <Spieler> | /fakename reload";
             case "syntax-unfake" -> "<red>Verwendung: /unfakename <Spieler>";
             case "syntax-info" -> "<red>Verwendung: /fakename info <Spieler>";
-            case "nie-gesehen" -> "<red>Spieler '%spieler%' wurde nicht gefunden (nur bekannte Spieler moeglich).";
+            case "nie-gesehen" -> "<red>Spieler '%spieler%' ist auf diesem Server nicht bekannt.";
             case "ungueltig-leer" -> "<red>Bitte einen Fake-Namen angeben (Buchstaben, Zahlen, _).";
             case "ungueltig-kurz" -> "<red>'%eingabe%' ist zu kurz (mindestens %min% Zeichen).";
             case "ungueltig-lang" -> "<red>'%eingabe%' ist zu lang (maximal %max% Zeichen).";
-            case "ungueltig-zeichen" -> "<red>'%eingabe%' enthaelt unerlaubte Zeichen (erlaubt: A-Z, a-z, 0-9, _).";
+            case "ungueltig-zeichen" -> "<red>'%eingabe%' enthält unerlaubte Zeichen (erlaubt: A-Z, a-z, 0-9, _).";
             case "eigener-name" -> "<red>Der Fake-Name darf nicht dem echten Namen entsprechen.";
             case "kollision-echt" -> "<red>%fake% ist der echte Name eines anderen Spielers.";
             case "kollision-fake" -> "<red>%fake% wird bereits als Fake-Name verwendet.";
             case "exempt" -> "<red>%spieler% ist vor Umbenennung geschuetzt.";
             case "gesetzt" ->
-                    "<green>%spieler% heisst jetzt %fake% <gray>(echter Name bleibt fuer Befehle nutzbar).";
+                    "<green>%spieler% heißt jetzt %fake% <gray>(echter Name bleibt für Befehle nutzbar).";
             case "gesetzt-ziel" -> "<yellow>Dein angezeigter Name ist jetzt %fake%.";
             case "entfernt" -> "<green>Fake-Name von %spieler% entfernt.";
             case "entfernt-ziel" -> "<yellow>Dein angezeigter Name wurde zurueckgesetzt.";
@@ -95,7 +92,7 @@ public final class FakeNameKonfiguration {
             case "info-ohne" -> "<gray>%spieler% hat keinen Fake-Namen.";
             case "reload-ok" -> "<green>FakeName-Konfiguration neu geladen.";
             case "hilfe" ->
-                    "<gold>FakeName Befehle:<newline><gray>\u2022 <white>/fakename <Spieler> <Name><gray> - Anzeigenamen setzen (wird als <white>*<Name><gray> gezeigt)<newline><gray>\u2022 <white>/unfakename <Spieler><gray> - zuruecksetzen<newline><gray>\u2022 <white>/fakename info <Spieler><gray> - Status zeigen<newline><gray>\u2022 <white>/fakename list<gray> - alle zeigen<newline><gray>\u2022 <white>/fakename reload<gray> - Konfiguration neu laden";
+                    "<gold>FakeName Befehle:<newline><gray>\u2022 <white>/fakename <Spieler> <Name><gray> - Anzeigenamen setzen (wird als <white>*<Name><gray> gezeigt)<newline><gray>\u2022 <white>/unfakename <Spieler><gray> - zurücksetzen<newline><gray>\u2022 <white>/fakename info <Spieler><gray> - Status zeigen<newline><gray>\u2022 <white>/fakename list<gray> - alle zeigen<newline><gray>\u2022 <white>/fakename reload<gray> - Konfiguration neu laden";
             default -> null;
         };
     }

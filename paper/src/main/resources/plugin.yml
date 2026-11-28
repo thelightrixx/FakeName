@@ -3,13 +3,13 @@ version: '${project.version}'
 main: de.lightrixx.fakename.FakeNamePlugin
 api-version: '${api.version}'
 folia-supported: false
-description: Aendert Anzeigenamen mit *-Prefix (Chat, TAB, Nachrichten). Echte Namen bleiben fuer Befehle nutzbar (by lightrixx).
+description: Anzeigenamen mit Stern in Chat und TAB; echte Namen bleiben für Befehle gültig.
 authors: [lightrixx]
 softdepend: [PlaceholderAPI, ProtocolLib]
 commands:
   fakename:
-    description: Setzt, zeigt oder laedt Fake-Namen.
-    usage: /fakename <Spieler> <FakeName|list|info|reload>
+    description: Fake-Namen setzen, ansehen oder die Konfiguration neu laden.
+    usage: /fakename <Spieler> <Name> | list | info <Spieler> | reload
     aliases: [fname]
   unfakename:
     description: Entfernt den Fake-Namen eines Spielers.
@@ -22,7 +22,7 @@ permissions:
   fakename.clear: { description: Fake-Namen entfernen., default: op }
   fakename.list: { description: Fake-Namen einsehen (list/info)., default: op }
   fakename.reload: { description: Konfiguration neu laden., default: op }
-  fakename.exempt: { description: Vor Umbenennung geschuetzt (nur direkt vergeben)., default: false }
+  fakename.exempt: { description: Vor Umbenennung geschützt (nur direkt vergeben)., default: false }
   fakename.override: { description: Exempt-Schutz umgehen (nur direkt vergeben)., default: false }
-  fakename.*: { description: Wildcard, gewaehrt alle FakeName-Rechte (nur direkt vergeben)., default: false }
+  fakename.*: { description: "Wildcard für die Rechteverwaltung.", default: false }
 website: https://thelightrixx.github.io/FakeName/

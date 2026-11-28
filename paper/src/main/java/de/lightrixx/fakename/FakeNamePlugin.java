@@ -79,7 +79,7 @@ public final class FakeNamePlugin extends JavaPlugin {
                 try {
                     FakeNameAnwendung.anwenden(online, e.fakeName());
                 } catch (Exception ex) {
-                    LOG.debug("Fake-Name konnte fuer {} nicht erneut angewendet werden.", online.getName(), ex);
+                    LOG.debug("Fake-Name konnte für {} nicht erneut angewendet werden.", online.getName(), ex);
                 }
             });
         }
@@ -96,14 +96,14 @@ public final class FakeNamePlugin extends JavaPlugin {
                             FakeNameAnwendung.zuruecksetzen(online);
                         }
                     } catch (Exception e) {
-                        LOG.debug("Fake-Name konnte fuer {} nicht zurueckgesetzt werden.", online.getName(), e);
+                        LOG.debug("Fake-Name konnte für {} nicht zurückgesetzt werden.", online.getName(), e);
                     }
                 }
             }
         } catch (Exception e) {
             LOG.debug("Ruecksetzen beim Stop uebersprungen.", e);
         }
-        if (papiExpansion instanceof me.clip.placeholderapi.expansion.PlaceholderExpansion expansion) {
+        if (papiExpansion != null && papiExpansion instanceof me.clip.placeholderapi.expansion.PlaceholderExpansion expansion) {
             try {
                 expansion.unregister();
             } catch (Exception e) {

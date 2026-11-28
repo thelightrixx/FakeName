@@ -28,6 +28,7 @@ SOFTWARE.
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FakeName Handbuch</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2028%2028%22%3E%3Crect%20width%3D%2228%22%20height%3D%2228%22%20rx%3D%227%22%20fill%3D%22%237544bd%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%207c5%202%2011%202%2016%200v7c0%205-4%209-8%2010-4-1-8-5-8-10V7Z%22%2F%3E%3Cpath%20d%3D%22m9%2013%203%201m4%200%203-1M11%2018c2%202%204%202%206%200%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <meta name="description" content="Anzeigenamen mit festem Stern-Praefix; echte Spielernamen bleiben fuer Befehle erhalten. Deutsches Offline-Handbuch.">
 <script>
 (function(){try{var t=localStorage.getItem(document.documentElement.getAttribute('data-project') + '-theme')||'system';var d=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');document.documentElement.setAttribute('data-pref',t);}catch(e){}})();
@@ -531,6 +532,24 @@ details>div{padding:14px 18px 2px}
 .wk-result.error{color:var(--danger)}
 .plot-plan{display:block;width:100%;height:auto}
 .license-text{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 var(--mono)}
+
+/* Projektfarben: gleiche Oberfläche, eigener Akzent je Plugin. */
+:root[data-project="PunishSystem"]{--accent:#d62a1d;--accent-ink:#b51f14;--accent-soft:#fdeceb;--link:#b51f14;--focus:#b51f14}
+:root[data-project="PunishSystem"][data-theme="dark"]{--accent:#ff6c5d;--accent-ink:#ff8e81;--accent-soft:#2c1714;--link:#ff8e81;--focus:#ff8e81;--chrome-active:#2c1714}
+:root[data-project="EasySpawners"]{--accent:#99620a;--accent-ink:#805000;--accent-soft:#fff3d6;--link:#805000;--focus:#805000}
+:root[data-project="EasySpawners"][data-theme="dark"]{--accent:#e9b74e;--accent-ink:#f5cd7a;--accent-soft:#302510;--link:#f5cd7a;--focus:#f5cd7a;--chrome-active:#302510}
+:root[data-project="FakeName"]{--accent:#7544bd;--accent-ink:#6630a6;--accent-soft:#f2eafd;--link:#6630a6;--focus:#6630a6}
+:root[data-project="FakeName"][data-theme="dark"]{--accent:#ac8bed;--accent-ink:#c2a6f5;--accent-soft:#291d3b;--link:#c2a6f5;--focus:#c2a6f5;--chrome-active:#291d3b}
+:root[data-project="ItemLock"]{--accent:#2563b3;--accent-ink:#184e91;--accent-soft:#e8f1fd;--link:#184e91;--focus:#184e91}
+:root[data-project="ItemLock"][data-theme="dark"]{--accent:#75b2ff;--accent-ink:#9cc8ff;--accent-soft:#17283e;--link:#9cc8ff;--focus:#9cc8ff;--chrome-active:#17283e}
+:root[data-project="RulesBook"]{--accent:#b34b0b;--accent-ink:#923c08;--accent-soft:#fff0e7;--link:#923c08;--focus:#923c08}
+:root[data-project="RulesBook"][data-theme="dark"]{--accent:#ffab72;--accent-ink:#ffc49e;--accent-soft:#362216;--link:#ffc49e;--focus:#ffc49e;--chrome-active:#362216}
+:root[data-project="ServerMonitor"]{--accent:#087784;--accent-ink:#08616c;--accent-soft:#e5f6f8;--link:#08616c;--focus:#08616c}
+:root[data-project="ServerMonitor"][data-theme="dark"]{--accent:#58d1df;--accent-ink:#88e1eb;--accent-soft:#102e33;--link:#88e1eb;--focus:#88e1eb;--chrome-active:#102e33}
+:root[data-project="SimplePlots"]{--accent:#187850;--accent-ink:#12613f;--accent-soft:#e8f5ee;--link:#12613f;--focus:#12613f}
+:root[data-project="SimplePlots"][data-theme="dark"]{--accent:#67d6a0;--accent-ink:#86e3b5;--accent-soft:#112a20;--link:#86e3b5;--focus:#86e3b5;--chrome-active:#112a20}
+:root[data-project="VcExtension"]{--accent:#b32a70;--accent-ink:#96205d;--accent-soft:#fce8f2;--link:#96205d;--focus:#96205d}
+:root[data-project="VcExtension"][data-theme="dark"]{--accent:#f68dbd;--accent-ink:#ffaed1;--accent-soft:#331a28;--link:#ffaed1;--focus:#ffaed1;--chrome-active:#331a28}
 </style>
 </head>
 <body>
@@ -541,8 +560,8 @@ details>div{padding:14px 18px 2px}
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="Navigation öffnen" aria-controls="sidebar" aria-expanded="false">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
   </button>
-  <button class="brand" id="brand" aria-label="Zur Startseite des Handbuchs"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#d62a1d"/><text x="14" y="20" text-anchor="middle" fill="#fff" font-size="18" font-family="sans-serif">F</text></svg>FakeName <small>Handbuch</small></button>
-  <span class="ver">v1.1.0</span>
+  <button class="brand" id="brand" aria-label="Zur Startseite des Handbuchs"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#7544bd"/><g fill="none" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7c5 2 11 2 16 0v7c0 5-4 9-8 10-4-1-8-5-8-10V7Z"/><path d="m9 13 3 1m4 0 3-1M11 18c2 2 4 2 6 0"/></g></svg>FakeName <small>Handbuch</small></button>
+  <span class="ver">v1.1.1</span>
   <div class="grow"></div>
   <button class="search-btn" id="searchBtn" aria-label="Handbuch durchsuchen">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -563,169 +582,156 @@ details>div{padding:14px 18px 2px}
 <!-- =============================== START =============================== -->
 
 <section class="page" data-id="ueberblick" data-title="Überblick" data-group="Start">
-<h1>Überblick</h1>
-<p class="lead">Anzeigenamen mit festem Stern-Praefix; echte Spielernamen bleiben fuer Befehle erhalten.</p><div class="hero-actions"><a class="hero-action primary" href="#/installation">Einrichten</a><a class="hero-action" href="#/befehle">Befehle</a></div><h2>Erste Schritte</h2><p>Installations- und Versionshinweise zuerst lesen. Die Befehlsreferenz und die vollständige Standardkonfiguration beschreiben den vorliegenden Quellstand.</p><h2 data-anchor="offline">Offline lesen</h2><p>Diese HTML-Datei kann direkt im Browser geöffnet werden. Suche mit Strg+K oder /, Navigation, Farbschema, Schriften und Druckansicht funktionieren ohne Internet. Externe Download- und Quellcode-Links benötigen eine Verbindung.</p>
+<h1>FakeName</h1><p class="lead">Mit FakeName gibst du Spielern einen anderen Anzeigenamen. Ein Stern vor dem Namen zeigt, dass es ein Fake-Name ist. Für Befehle wie /msg bleibt der echte Minecraft-Name gültig.</p><p>Chat und TAB-Anzeige funktionieren ohne Zusatzplugins. Mit PlaceholderAPI können andere Plugins die Namen abrufen; ProtocolLib ergänzt die Namensschilder über den Spielern.</p><p><a href="#/installation">Installation</a> · <a href="#/schnellstart">Erste Schritte</a> · <a href="#/befehle">Befehle</a></p><h2 data-anchor="offline-lesen">Das Handbuch benutzen</h2><p>Links wählst du ein Thema. Mit <kbd>Strg+K</kbd> oder <kbd>/</kbd> suchst du nach Befehlen und Einstellungen. Du kannst diese Datei auch ohne Internet öffnen und das ganze Handbuch über den Browser drucken.</p>
 </section>
 
 <section class="page" data-id="installation" data-title="Installation und Voraussetzungen" data-group="Start">
-<h1>Installation und Voraussetzungen</h1>
-<p>Download: <a href="https://github.com/thelightrixx/FakeName/releases/tag/v1.1.0">Release v1.1.0</a>. Installiere genau eine passende Datei in den <code>plugins/</code>-Ordner des Backends.</p><div class="tbl"><table><thead><tr><th>Server</th><th>Java</th><th>Datei</th></tr></thead><tbody><tr><td>Paper/Purpur 1.21.8</td><td>21</td><td><code>FakeName-v1.1.0-paper-1.21.jar</code></td></tr><tr><td>Paper/Purpur 26.1</td><td>25</td><td><code>FakeName-v1.1.0-paper.jar</code></td></tr></tbody></table></div><p>Keine zusätzlichen Pflichtplugins. Optional: PlaceholderAPI, ProtocolLib. Folia wird nicht unterstützt.</p><h2>Download prüfen</h2><p><code>SHA256SUMS.txt</code> aus demselben Release laden und den Hash mit dem Eintrag für die gewählte JAR vergleichen.</p><pre data-lang="shell">Get-FileHash -Algorithm SHA256 &quot;FakeName-v1.1.0-paper.jar&quot;
-# Linux: sha256sum DATEI.jar
-# macOS: shasum -a 256 DATEI.jar</pre><ol><li>Server stoppen und vorhandene Plugin-Daten und Welten sichern.</li><li>Alte Plugin-JAR ersetzen; keine zweite Plattformvariante danebenlegen.</li><li>Server regulär starten und Konsole auf Fehler prüfen.</li><li>Rechte vergeben und mit einem Testspieler prüfen.</li></ol>
+<h1>Installation</h1><p>Im <a href="https://github.com/thelightrixx/FakeName/releases/tag/v1.1.1">Release v1.1.1</a> findest du beide Varianten. Wähle genau eine für deinen Server:</p><div class="tbl"><table><thead><tr><th>Server</th><th>Java</th><th>Datei</th></tr></thead><tbody><tr><td>Paper/Purpur 1.21.8</td><td>21</td><td><code>FakeName-v1.1.1-paper-1.21.jar</code></td></tr><tr><td>Paper/Purpur 26.1</td><td>25</td><td><code>FakeName-v1.1.1-paper.jar</code></td></tr></tbody></table></div><p>Weitere Plugins sind nicht erforderlich. PlaceholderAPI und ProtocolLib sind optional; ihre Aufgaben stehen unter <a href="#/funktionsweise">Funktionsweise</a>. Folia wird nicht unterstützt.</p><h2 data-anchor="download-pruefen">Herunterladen und starten</h2><ol><li>JAR und <code>SHA256SUMS.txt</code> aus demselben Release laden. Den SHA-256-Wert der JAR mit ihrem Eintrag vergleichen.</li><li>Server stoppen und vorhandene Plugin-Daten sichern.</li><li>Die JAR in <code>plugins/</code> legen. Bei einem Update die alte JAR ersetzen.</li><li>Server starten und im Log prüfen, ob das Plugin aktiviert wurde.</li></ol><p>Mit <code>Get-FileHash -Algorithm SHA256 &lt;Dateiname&gt;</code> zeigt PowerShell den Hash an; unter Linux geht das mit <code>sha256sum &lt;Dateiname&gt;</code>, unter macOS mit <code>shasum -a 256 &lt;Dateiname&gt;</code>.</p><p>Danach geht es mit den <a href="#/schnellstart">ersten Schritten</a> weiter.</p>
 </section>
 
 <section class="page" data-id="schnellstart" data-title="Schnellstart" data-group="Start">
-<h1>Schnellstart</h1>
-<p>Nach Installation und Rechtevergabe mit einem Testspieler prüfen:</p><pre data-lang="cmd">/fakename Testspieler Beispiel
-/fakename list
-/unfakename Testspieler</pre><p>Die Wirkung anschließend prüfen und Teständerungen wieder aufheben. Für die Anzeige genügt das eigene Spielerkonto; Voice-Aktionen nur mit einem geeigneten Testaccount ausführen.</p>
+<h1>Einen Fake-Namen setzen</h1>
+<p>Vergib dir <code>fakename.set</code>, <code>fakename.list</code> und <code>fakename.clear</code>. Der Zielspieler muss dem Server bekannt sein. Mit diesen Befehlen heißt Alex vorübergehend <code>*Baumeister</code>:</p>
+<pre data-lang="cmd">/fakename Alex Baumeister
+/fakename info Alex
+/fakename list</pre>
+<p>Schau dir Chat und TAB-Liste an. Ein zweiter Spieler kann Alex weiterhin mit <code>/msg Alex</code> erreichen. So setzt du die Anzeige zurück:</p>
+<pre data-lang="cmd">/unfakename Alex</pre>
 </section>
 
 <section class="page" data-id="funktionsweise" data-title="Funktionsweise" data-group="Nutzung">
-<h1>Funktionsweise</h1>
-<p>Ein Fake-Name verändert Anzeigen in Chat, TAB und unterstützten Nachrichten. Der Stern-Prefix <code>*</code> bleibt verpflichtend. Echte Spielernamen bleiben für Befehle und Tab-Vervollständigung nutzbar. Namen bestehen aus Buchstaben, Zahlen und Unterstrichen; standardmäßig 3 bis 16 Zeichen.</p>
-<p>Der Kollisionsschutz verhindert je nach Konfiguration Namensüberschneidungen. <code>fakename.exempt</code> schützt einen Spieler; <code>fakename.override</code> erlaubt das bewusste Umgehen. Die Sonderrechte werden gemäß dem tatsächlichen Plugin-Vertrag direkt vergeben.</p>
-<p>PlaceholderAPI stellt Anzeigen für andere Plugins bereit. ProtocolLib ist für die Paketumschreibung von Nametags optional. Ohne diese Plugins bleiben die übrigen Funktionen verfügbar; Nametags und die Zusammenarbeit mit TAB-, Chat- und Scoreboard-Plugins auf dem Testserver prüfen.</p>
+<h1>Was der Fake-Name verändert</h1>
+<p>FakeName ändert die Anzeige, keine Konten oder UUIDs. Der Stern <code>*</code> gehört immer dazu und lässt sich nicht abschalten. Erlaubt sind die Buchstaben A–Z und a–z, Ziffern und Unterstriche. Die Vorgabe ist eine Länge von 3 bis 16 Zeichen; die Obergrenze bleibt 16.</p>
+<p>Bei eingeschaltetem Kollisionsschutz darf ein Fake-Name weder einem echten Online-Namen noch einem bereits vergebenen Fake-Namen entsprechen. Der eigene echte Name ist ebenfalls ausgeschlossen.</p>
+<h2 data-anchor="schutz">Geschützte Spieler</h2><p>Ist <code>regeln.exempt-schutz</code> aktiv, schützt <code>fakename.exempt</code> einen online befindlichen Spieler vor dem Umbenennen. Wer <code>fakename.override</code> hat, darf diesen Schutz umgehen. Beide Rechte sind standardmäßig aus, auch für OPs.</p>
+<h2 data-anchor="andere-plugins">Andere Namensanzeigen</h2><p>Chat-, TAB- und Scoreboard-Plugins können dieselben Anzeigen verändern. Prüfe deren Einstellungen, wenn eine Änderung sofort wieder verschwindet. ProtocolLib ist nur für die zusätzliche Paketumschreibung nötig; fällt sie aus, laufen die übrigen Funktionen weiter.</p>
+<p>PlaceholderAPI stellt <code>%fakename_display%</code>, <code>%fakename_fake%</code>, <code>%fakename_real%</code> und <code>%fakename_has%</code> bereit. <code>display</code> liefert den Fake-Namen mit Stern oder den echten Namen, <code>fake</code> nur den Fake-Namen, <code>real</code> den echten Namen und <code>has</code> den Wert <code>true</code> oder <code>false</code>.</p>
 </section>
 
-<section class="page" data-id="befehle" data-title="Befehlsreferenz" data-group="Nutzung">
-<h1>Befehlsreferenz</h1><div class="command-tools" role="search" aria-label="Befehle filtern"><label for="commandFilter">Befehle filtern</label><div class="command-filter-row"><input id="commandFilter" type="search" placeholder="Name, Stichwort oder Version" autocomplete="off" spellcheck="false" aria-controls="commandIndex" aria-describedby="commandFilterHint"><button type="button" id="commandReset">Zurücksetzen</button></div><p id="commandFilterHint">Mehrere Wörter grenzen die Treffer ein.</p><p id="commandCount" role="status"></p></div><p id="commandEmpty" class="empty" hidden>Keine passenden Treffer. Filter zurücksetzen.</p>
-<div class="tbl"><table data-command-index id="commandIndex"><thead><tr><th>Verwendung</th><th>Aufgabe</th><th>Recht</th></tr></thead><tbody><tr><td><code>/fakename &lt;Spieler&gt; &lt;FakeName|list|info|reload&gt;</code></td><td>Setzt, zeigt oder laedt Fake-Namen.</td><td>Im Befehl geprüft; siehe Rechte.</td></tr><tr><td><code>/unfakename &lt;Spieler&gt;</code></td><td>Entfernt den Fake-Namen eines Spielers.</td><td>fakename.clear</td></tr></tbody></table></div>
+<section class="page" data-id="befehle" data-title="Befehle" data-group="Nutzung">
+<h1>Befehle</h1><div class="command-tools" role="search" aria-label="Befehle filtern"><label for="commandFilter">Befehle filtern</label><div class="command-filter-row"><input id="commandFilter" type="search" placeholder="Name, Stichwort oder Version" autocomplete="off" spellcheck="false" aria-controls="commandIndex" aria-describedby="commandFilterHint"><button type="button" id="commandReset">Zurücksetzen</button></div><p id="commandFilterHint">Mehrere Wörter grenzen die Treffer ein.</p><p id="commandCount" role="status"></p></div><p id="commandEmpty" class="empty" hidden>Keine passenden Treffer. Filter zurücksetzen.</p>
+<div class="tbl"><table data-command-index id="commandIndex"><thead><tr><th>Befehl</th><th>Wirkung</th><th>Recht</th></tr></thead><tbody><tr><td><code>/fakename &lt;Spieler&gt; &lt;Name&gt;</code></td><td>Setzt den Anzeigenamen.</td><td><code>fakename.set</code></td></tr><tr><td><code>/fakename list</code></td><td>Zeigt alle gespeicherten Fake-Namen.</td><td><code>fakename.list</code></td></tr><tr><td><code>/fakename info &lt;Spieler&gt;</code></td><td>Zeigt den Fake-Namen und wer ihn gesetzt hat.</td><td><code>fakename.list</code></td></tr><tr><td><code>/fakename reload</code></td><td>Lädt Einstellungen und Nachrichtentexte neu.</td><td><code>fakename.reload</code></td></tr><tr><td><code>/unfakename &lt;Spieler&gt;</code></td><td>Stellt die echte Namensanzeige wieder her.</td><td><code>fakename.clear</code></td></tr></tbody></table></div>
 </section>
 
 <section class="page" data-id="rechte" data-title="Permissions" data-group="Referenz">
 <h1>Permissions</h1>
-<p>Rechte auf dem Backend vergeben. <code>op</code> bedeutet standardmäßig Operatoren, <code>true</code> alle Spieler, <code>false</code> nur ausdrückliche Vergabe.</p><div class="tbl"><table><thead><tr><th>Recht</th><th>Standard</th><th>Aufgabe</th></tr></thead><tbody><tr><td><code>fakename.set</code></td><td>op</td><td>Fake-Namen setzen.</td></tr><tr><td><code>fakename.clear</code></td><td>op</td><td>Fake-Namen entfernen.</td></tr><tr><td><code>fakename.list</code></td><td>op</td><td>Fake-Namen einsehen (list/info).</td></tr><tr><td><code>fakename.reload</code></td><td>op</td><td>Konfiguration neu laden.</td></tr><tr><td><code>fakename.exempt</code></td><td>False</td><td>Vor Umbenennung geschuetzt (nur direkt vergeben).</td></tr><tr><td><code>fakename.override</code></td><td>False</td><td>Exempt-Schutz umgehen (nur direkt vergeben).</td></tr><tr><td><code>fakename.*</code></td><td>False</td><td>Wildcard</td></tr></tbody></table></div>
+<p>Vergib die Rechte auf dem Paper-Server. <code>op</code> gilt für Operatoren, <code>true</code> für alle Spieler. Bei <code>false</code> musst du das Recht selbst vergeben.</p><div class="tbl"><table><thead><tr><th>Recht</th><th>Standard</th><th>Aufgabe</th></tr></thead><tbody><tr><td><code>fakename.set</code></td><td>op</td><td>Fake-Namen setzen.</td></tr><tr><td><code>fakename.clear</code></td><td>op</td><td>Fake-Namen entfernen.</td></tr><tr><td><code>fakename.list</code></td><td>op</td><td>Fake-Namen einsehen (list/info).</td></tr><tr><td><code>fakename.reload</code></td><td>op</td><td>Konfiguration neu laden.</td></tr><tr><td><code>fakename.exempt</code></td><td>false</td><td>Vor Umbenennung geschützt.</td></tr><tr><td><code>fakename.override</code></td><td>false</td><td>Schutz vor Umbenennung umgehen.</td></tr><tr><td><code>fakename.*</code></td><td>false</td><td>Wildcard</td></tr></tbody></table></div>
 </section>
 
 <section class="page" data-id="config-uebersicht" data-title="Konfiguration" data-group="Referenz">
-<h1>Konfiguration</h1>
-<p>Die Datei <code>plugins/FakeName/config.yml</code> wird beim ersten Start angelegt. Vor Änderungen sichern und den Server regulär neu starten, sofern unten kein Reload-Befehl genannt ist.</p><pre data-lang="yaml"># =========================================================
-# FakeName - Konfiguration (config.yml)
-# Entwickelt von: lightrixx
-# =========================================================
-# Ordner: plugins/FakeName/
-# Hier stehen Prefix, Nametag-Schalter, Namensregeln und alle
-# Spieler-Nachrichten (messages.*).
-# Platzhalter: %spieler%, %fake%, %eingabe%, %min%, %max%, %anzahl%, %von%
-# MiniMessage-Format, Prefix wird automatisch vorangestellt.
-# Nur %fake% ist bereits eingefaerbt (grauer Stern, weisser Name),
-# alle anderen Platzhalter werden automatisch escapet, damit keine Tags
-# eingeschleust werden koennen.
-# Der &#x27;*&#x27; vor jedem Fake-Namen wird immer erzwungen und kann nicht
-# abgeschaltet werden, damit Fake-Namen sofort erkennbar bleiben.
-# Der echte Name bleibt fuer Befehle und TAB-Complete nutzbar
-# (z. B. /msg EchtName).
-# Nach Aenderungen: Server neustarten oder /fakename reload nutzen.
-# =========================================================
+<h1>Konfiguration</h1><p>Die Einstellungen und Nachrichten stehen in <code>plugins/FakeName/config.yml</code>. Mit <code>/fakename reload</code> lädst du sie neu. Ein YAML-Fehler lässt die bisher geladenen Einstellungen bestehen. Nach Änderungen an <code>nametag-spoof</code> den Server neu starten, da die Paketumschreibung beim Start eingerichtet wird.</p>
+<p>In Nachrichten kannst du MiniMessage verwenden. Namen und Eingaben werden als Text eingesetzt; <code>%fake%</code> enthält bereits die Formatierung für Stern und Namen. Der Stern ist kein frei einstellbarer Präfix.</p><pre data-lang="yaml" data-source="paper/src/main/resources/config.yml"># FakeName · Einstellungen und Nachrichten
+# Autor: lightrixx
+# Datei: plugins/FakeName/config.yml
+# Nachrichten verwenden MiniMessage. Namen und Eingaben bleiben Klartext;
+# %fake% enthält bereits den grauen Stern und den weißen Namen.
+# Der Stern ist immer sichtbar. Echte Namen bleiben für Befehle gültig.
+# Texte und Regeln: /fakename reload. nametag-spoof: Server neu starten.
 
-# Prefix vor jeder Plugin-Nachricht.
-prefix: &quot;&lt;dark_gray&gt;[&lt;gold&gt;FakeName&lt;dark_gray&gt;]&quot;
+prefix: "&lt;dark_gray&gt;[&lt;gold&gt;FakeName&lt;dark_gray&gt;]"
 
-# true: Namensschild ueber dem Kopf und TAB-Eintrag werden per ProtocolLib
+# true: Namensschild über dem Kopf und TAB-Eintrag werden per ProtocolLib
 # ebenfalls auf *FakeName umgeschrieben (Rang-Prefixe aus Scoreboard-Teams
 # bleiben dabei erhalten). Erfordert ProtocolLib auf dem Server; ohne
 # ProtocolLib bleibt der Schalter wirkungslos und Chat, TAB-Liste und
 # Nachrichten funktionieren weiter wie bisher.
-# Beta: Live-Test auf einem echten Server steht noch aus.
+# Andere TAB- und Scoreboard-Plugins können dieselben Anzeigen verändern.
 nametag-spoof: true
 
 regeln:
   # Erlaubte Fake-Namen: Buchstaben, Zahlen, Unterstrich.
-  # Laengen wie echte Minecraft-Namen (Standard 3-16, hart max. 16).
+  # Längen wie echte Minecraft-Namen (Standard 3-16, hart max. 16).
   min-laenge: 3
   max-laenge: 16
   # true: Fake-Namen, die echten Online-Namen gleichen oder bereits
   # als Fake-Name vergeben sind, werden abgelehnt.
   kollisionsschutz: true
-  # true: Spieler mit dem Recht fakename.exempt koennen nur mit
+  # true: Spieler mit dem Recht fakename.exempt können nur mit
   # dem Recht fakename.override umbenannt werden.
   exempt-schutz: true
 
 messages:
-  kein-recht: &quot;&lt;red&gt;Dazu hast du keine Berechtigung.&quot;
-  fehler: &quot;&lt;red&gt;Der Befehl ist fehlgeschlagen (Details in der Konsole).&quot;
-  syntax: &quot;&lt;red&gt;Verwendung: /fakename &lt;Spieler&gt; &lt;FakeName&gt; | /fakename list | /fakename info &lt;Spieler&gt; | /fakename reload&quot;
-  syntax-unfake: &quot;&lt;red&gt;Verwendung: /unfakename &lt;Spieler&gt;&quot;
-  syntax-info: &quot;&lt;red&gt;Verwendung: /fakename info &lt;Spieler&gt;&quot;
-  nie-gesehen: &quot;&lt;red&gt;Spieler &#x27;%spieler%&#x27; wurde nicht gefunden (nur bekannte Spieler moeglich).&quot;
-  ungueltig-leer: &quot;&lt;red&gt;Bitte einen Fake-Namen angeben (Buchstaben, Zahlen, _).&quot;
-  ungueltig-kurz: &quot;&lt;red&gt;&#x27;%eingabe%&#x27; ist zu kurz (mindestens %min% Zeichen).&quot;
-  ungueltig-lang: &quot;&lt;red&gt;&#x27;%eingabe%&#x27; ist zu lang (maximal %max% Zeichen).&quot;
-  ungueltig-zeichen: &quot;&lt;red&gt;&#x27;%eingabe%&#x27; enthaelt unerlaubte Zeichen (erlaubt: A-Z, a-z, 0-9, _).&quot;
-  eigener-name: &quot;&lt;red&gt;Der Fake-Name darf nicht dem echten Namen entsprechen.&quot;
-  kollision-echt: &quot;&lt;red&gt;%fake% ist der echte Name eines anderen Spielers.&quot;
-  kollision-fake: &quot;&lt;red&gt;%fake% wird bereits als Fake-Name verwendet.&quot;
-  exempt: &quot;&lt;red&gt;%spieler% ist vor Umbenennung geschuetzt.&quot;
-  gesetzt: &quot;&lt;green&gt;%spieler% heisst jetzt %fake% &lt;gray&gt;(echter Name bleibt fuer Befehle nutzbar).&quot;
-  gesetzt-ziel: &quot;&lt;yellow&gt;Dein angezeigter Name ist jetzt %fake%.&quot;
-  entfernt: &quot;&lt;green&gt;Fake-Name von %spieler% entfernt.&quot;
-  entfernt-ziel: &quot;&lt;yellow&gt;Dein angezeigter Name wurde zurueckgesetzt.&quot;
-  nichts-zu-entfernen: &quot;&lt;yellow&gt;%spieler% hat keinen Fake-Namen.&quot;
-  liste-kopf: &quot;&lt;gold&gt;Fake-Namen &lt;gray&gt;(%anzahl%):&quot;
-  liste-eintrag: &quot;&lt;gray&gt;\u2022 &lt;white&gt;%spieler% &lt;gray&gt;\u2192 %fake%&quot;
-  liste-leer: &quot;&lt;gray&gt;Keine Fake-Namen gesetzt.&quot;
-  info-mit: &quot;&lt;gold&gt;%spieler% &lt;gray&gt;\u2192 %fake% &lt;gray&gt;(von %von%)&quot;
-  info-ohne: &quot;&lt;gray&gt;%spieler% hat keinen Fake-Namen.&quot;
-  reload-ok: &quot;&lt;green&gt;FakeName-Konfiguration neu geladen.&quot;
-  hilfe: &quot;&lt;gold&gt;FakeName Befehle:&lt;newline&gt;&lt;gray&gt;\u2022 &lt;white&gt;/fakename &lt;Spieler&gt; &lt;Name&gt;&lt;gray&gt; - Anzeigenamen setzen (wird als &lt;white&gt;*&lt;Name&gt;&lt;gray&gt; gezeigt)&lt;newline&gt;&lt;gray&gt;\u2022 &lt;white&gt;/unfakename &lt;Spieler&gt;&lt;gray&gt; - zuruecksetzen&lt;newline&gt;&lt;gray&gt;\u2022 &lt;white&gt;/fakename info &lt;Spieler&gt;&lt;gray&gt; - Status zeigen&lt;newline&gt;&lt;gray&gt;\u2022 &lt;white&gt;/fakename list&lt;gray&gt; - alle zeigen&lt;newline&gt;&lt;gray&gt;\u2022 &lt;white&gt;/fakename reload&lt;gray&gt; - Konfiguration neu laden&quot;</pre>
+  kein-recht: "&lt;red&gt;Dazu hast du keine Berechtigung."
+  fehler: "&lt;red&gt;Der Befehl ist fehlgeschlagen (Details in der Konsole)."
+  syntax: "&lt;red&gt;Verwendung: /fakename &lt;Spieler&gt; &lt;FakeName&gt; | /fakename list | /fakename info &lt;Spieler&gt; | /fakename reload"
+  syntax-unfake: "&lt;red&gt;Verwendung: /unfakename &lt;Spieler&gt;"
+  syntax-info: "&lt;red&gt;Verwendung: /fakename info &lt;Spieler&gt;"
+  nie-gesehen: "&lt;red&gt;Spieler '%spieler%' ist auf diesem Server nicht bekannt."
+  ungueltig-leer: "&lt;red&gt;Bitte einen Fake-Namen angeben (Buchstaben, Zahlen, _)."
+  ungueltig-kurz: "&lt;red&gt;'%eingabe%' ist zu kurz (mindestens %min% Zeichen)."
+  ungueltig-lang: "&lt;red&gt;'%eingabe%' ist zu lang (maximal %max% Zeichen)."
+  ungueltig-zeichen: "&lt;red&gt;'%eingabe%' enthält unerlaubte Zeichen (erlaubt: A-Z, a-z, 0-9, _)."
+  eigener-name: "&lt;red&gt;Der Fake-Name darf nicht dem echten Namen entsprechen."
+  kollision-echt: "&lt;red&gt;%fake% ist der echte Name eines anderen Spielers."
+  kollision-fake: "&lt;red&gt;%fake% wird bereits als Fake-Name verwendet."
+  exempt: "&lt;red&gt;%spieler% ist vor Umbenennung geschuetzt."
+  gesetzt: "&lt;green&gt;%spieler% heißt jetzt %fake% &lt;gray&gt;(echter Name bleibt für Befehle nutzbar)."
+  gesetzt-ziel: "&lt;yellow&gt;Dein angezeigter Name ist jetzt %fake%."
+  entfernt: "&lt;green&gt;Fake-Name von %spieler% entfernt."
+  entfernt-ziel: "&lt;yellow&gt;Dein angezeigter Name wurde zurueckgesetzt."
+  nichts-zu-entfernen: "&lt;yellow&gt;%spieler% hat keinen Fake-Namen."
+  liste-kopf: "&lt;gold&gt;Fake-Namen &lt;gray&gt;(%anzahl%):"
+  liste-eintrag: "&lt;gray&gt;\u2022 &lt;white&gt;%spieler% &lt;gray&gt;\u2192 %fake%"
+  liste-leer: "&lt;gray&gt;Keine Fake-Namen gesetzt."
+  info-mit: "&lt;gold&gt;%spieler% &lt;gray&gt;\u2192 %fake% &lt;gray&gt;(von %von%)"
+  info-ohne: "&lt;gray&gt;%spieler% hat keinen Fake-Namen."
+  reload-ok: "&lt;green&gt;FakeName-Konfiguration neu geladen."
+  hilfe: "&lt;gold&gt;FakeName Befehle:&lt;newline&gt;&lt;gray&gt;\u2022 &lt;white&gt;/fakename &lt;Spieler&gt; &lt;Name&gt;&lt;gray&gt; - Anzeigenamen setzen (wird als &lt;white&gt;*&lt;Name&gt;&lt;gray&gt; gezeigt)&lt;newline&gt;&lt;gray&gt;\u2022 &lt;white&gt;/unfakename &lt;Spieler&gt;&lt;gray&gt; - zurücksetzen&lt;newline&gt;&lt;gray&gt;\u2022 &lt;white&gt;/fakename info &lt;Spieler&gt;&lt;gray&gt; - Status zeigen&lt;newline&gt;&lt;gray&gt;\u2022 &lt;white&gt;/fakename list&lt;gray&gt; - alle zeigen&lt;newline&gt;&lt;gray&gt;\u2022 &lt;white&gt;/fakename reload&lt;gray&gt; - Konfiguration neu laden"</pre>
 </section>
 
 <section class="page" data-id="speicher" data-title="Speicherung und Sicherungen" data-group="Betrieb">
-<h1>Speicherung und Sicherungen</h1>
-<p>plugins/FakeName/fakenames.yml enthält UUID, echten Namen, Fake-Namen und Änderungsangaben. Datei und config.yml gemeinsam sichern. Zum Prüfen /fakename list und /fakename info verwenden.</p>
+<h1>Speicherung und Sicherungen</h1><p><code>plugins/FakeName/fakenames.yml</code> speichert die Zuordnung nach UUID, echten Namen, Fake-Namen, Verfasser und Zeitpunkt. Sichere diese Datei zusammen mit <code>config.yml</code>. Beim Ersetzen einer gespeicherten Liste entsteht <code>fakenames.yml.bak</code>.</p><p>Eine fehlerhafte Datei wird beim Laden abgelehnt und bleibt erhalten. Beim Start wird FakeName dann deaktiviert. Korrigiere den gemeldeten Eintrag oder stelle eine geprüfte Sicherung wieder her. Die Speicherung nach Befehlen läuft im Hintergrund: Scheitert sie, können laufende Anzeigen neuer sein als der Stand auf der Festplatte. Behebe die Logmeldung vor dem nächsten Neustart.</p>
 </section>
 
 <section class="page" data-id="betrieb" data-title="Betrieb und Updates" data-group="Betrieb">
-<h1>Betrieb und Updates</h1>
-<p>Für Updates die passende Plattform-JAR aus demselben stabilen Release verwenden, Prüfsumme vergleichen, Daten sichern und den Server regulär neu starten. Laufende JARs nicht ersetzen und keine zweite Variante parallel installieren.</p><p>plugins/FakeName/fakenames.yml enthält UUID, echten Namen, Fake-Namen und Änderungsangaben. Datei und config.yml gemeinsam sichern. Zum Prüfen /fakename list und /fakename info verwenden.</p><h2>Reload</h2><p><code>/fakename reload</code> lädt die Konfiguration. Änderungen an installierten JARs erfordern einen Neustart.</p>
+<h1>Betrieb und Updates</h1><p>Stoppe den Server vor einem JAR-Wechsel. Behalte <code>config.yml</code> und <code>fakenames.yml</code>, ersetze die alte JAR durch die passende Variante und starte wieder. Mit <code>/fakename list</code> prüfst du die gespeicherten Namen.</p><p>Für reine Text- oder Regeländerungen reicht <code>/fakename reload</code>. Das installiert keine neue JAR und startet ProtocolLib nicht neu. Sind PlaceholderAPI oder ProtocolLib neu hinzugekommen, starte den Server regulär neu.</p>
 </section>
 
 <section class="page" data-id="fehlerbehebung" data-title="Fehlerbehebung" data-group="Betrieb">
-<h1>Fehlerbehebung</h1>
-<div class="tbl"><table><thead><tr><th>Problem</th><th>Prüfung</th></tr></thead><tbody><tr><td>Plugin startet nicht</td><td>Java-Version, Minecraft-Version, gewählte JAR und erforderliche Plugins prüfen. Den ersten Fehler im Startlog lesen.</td></tr><tr><td>Befehl ohne Wirkung</td><td>Backend-Rechte und Spielerkontext prüfen; mit den dokumentierten Beispielen beginnen.</td></tr><tr><td>Verhalten nach Update abweichend</td><td>Nur eine Plugin-JAR installiert? Datenordner erhalten? Alle beteiligten Plugins kompatibel?</td></tr></tbody></table></div><p>Für einen Fehlerbericht Versionen, reproduzierbare Schritte, erwartete und tatsächliche Wirkung sowie bereinigte Logs angeben. Keine Zugangsdaten veröffentlichen.</p>
+<h1>Fehlerbehebung</h1><div class="tbl"><table><thead><tr><th>Problem</th><th>Nächster Schritt</th></tr></thead><tbody><tr><td>Der Name ändert sich nicht.</td><td>Mit /fakename info den gespeicherten Namen prüfen. Danach Rechte, Schutz des Zielspielers und konkurrierende Chat-/TAB-Plugins ansehen.</td></tr><tr><td>Nur das Namensschild bleibt unverändert.</td><td>ProtocolLib muss installiert und nametag-spoof beim Plugin-Start aktiv sein. Die Konsole nennt Fehler bei der Paketumschreibung.</td></tr><tr><td>Der Server kennt den Zielspieler nicht.</td><td>Den echten Namen eines Spielers verwenden, der schon auf diesem Server war. Fake-Namen sind keine Befehlsziele.</td></tr><tr><td>Nach einem Neustart fehlt eine Änderung.</td><td>Im Log nach einem Speicherfehler suchen. Datenordner und Schreibrechte prüfen; die .bak-Datei vor einer Wiederherstellung vergleichen.</td></tr></tbody></table></div><p>Für einen Fehlerbericht helfen Plugin- und Serverversion, die ausgeführten Schritte und der zugehörige Fehler aus dem Log. Entferne Zugangsdaten aus dem Bericht.</p>
 </section>
 
-<section class="page" data-id="projektstandard" data-title="Projektstandard und Entwicklung" data-group="Projekt">
-<h1>Projektstandard und Entwicklung</h1>
-
-<p>Aufbau, Werkzeuge, Handbuch und Veröffentlichungsregeln folgen PunishSystem. Fachliche Unterschiede und zusätzliche Speicher- oder Protokollmodule bleiben erhalten. Die Hauptnummer gehört zum jeweiligen Plugin.</p>
-<h2>Verbindliche Ablage</h2>
-<div class="tbl"><table><thead><tr><th>Pfad</th><th>Zuständigkeit</th></tr></thead><tbody>
-<tr><td><code>common/</code></td><td>Gemeinsamer Kern, Modelle, Regeln und serverfreie Tests.</td></tr>
-<tr><td>paper, paper-1.21</td><td>Plattformadapter und separat gegen die passende API geprüfte JARs.</td></tr>
-<tr><td><code>scripts/</code></td><td>Build, explizite Versionierung, Projektmanifest, Handbuch- und Artefaktprüfungen.</td></tr>
-<tr><td><code>docs/index.html</code></td><td>Deutsches Offline-Handbuch; dieselbe Navigation, Suche, Typografie, Druckansicht und Farbschema wie PunishSystem.</td></tr>
-<tr><td><code>.tools/</code>, <code>target/</code>, <code>dist/</code></td><td>Ignorierte lokale Werkzeuge, Buildausgaben und geprüfte Übergabedateien.</td></tr>
-<tr><td><code>AGENTS.md</code></td><td>Lokale Agentenregeln; bewusst nicht im Repository.</td></tr>
-</tbody></table></div>
-<h2>Build und Prüfung</h2>
-<pre data-lang="shell">build_all_jars.bat nobump ci
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build.ps1
-mvn -B -ntp clean verify
+<section class="page" data-id="projektstandard" data-title="Entwicklung" data-group="Projekt">
+<h1>Entwicklung</h1>
+<p><code>common/</code> enthält die Logik ohne Server-API. Die Module <code>paper, paper-1.21</code> bauen die jeweiligen Server-JARs. Die Befehle zum Bauen und Veröffentlichen sind in allen Projekten gleich und stammen aus PunishSystem.</p>
+<h2 data-anchor="verbindliche-ablage">Die wichtigsten Dateien</h2>
+<p>Das Offline-Handbuch liegt in <code>docs/index.html</code>. Unter <code>scripts/</code> stehen die Werkzeuge; <code>scripts/project.json</code> nennt Projekt, Repository und Release-Module. <code>target/</code>, <code>dist/</code> und <code>.tools/</code> sind lokale Ausgaben. Auch <code>AGENTS.md</code> bleibt lokal.</p>
+<h2 data-anchor="build-und-pruefung">Bauen</h2>
+<p>Du brauchst JDK 25 oder neuer und Python ab 3.10. Unter Windows startet dieser Befehl alle Prüfungen und baut sämtliche Module:</p>
+<pre data-lang="shell">build_all_jars.bat nobump ci</pre>
+<p>Das Skript findet Maven oder lädt Maven 3.9.11 mit Prüfsummenkontrolle nach <code>.tools/</code>. Unter Linux und macOS kannst du mit installiertem Maven dieselben Schritte ausführen:</p>
+<pre data-lang="shell">python scripts/check-standard.py
 python scripts/check-version.py
 python scripts/check-docs.py
+python -m unittest discover -s scripts -p test_project_tools.py
+mvn -B -ntp clean verify
 python scripts/prepare-release.py</pre>
-<p>Zum Bauen JDK 25 oder neuer, Maven 3.9.11 und Python 3.10 oder neuer verwenden. Der Windows-Einstieg kann Maven nach <code>.tools/</code> laden und prüft dessen SHA-512. Der Java-Bytecode zielt auf Java 21. Paper 26.1 benötigt zur Laufzeit Java 25; Paper 1.21.8 benötigt Java 21. Builds ändern keine Versionen oder Quellen.</p>
-<h2>Versionen und Releases</h2>
-<p>Stabile Versionen heißen <code>vMajor.Minor.Patch</code>. Patch ist die Vorgabe für Korrekturen, Kompatibilität, interne Verbesserungen und kleine Erweiterungen. Minor ist für umfassende Änderungen oder größere Funktionspakete vorgesehen; Patch wird dann auf null gesetzt. Neue Hauptnummern und inkompatible Änderungen werden vorher geklärt. Reine Dokumentationsänderungen brauchen keine neue Plugin-Version.</p>
-<pre data-lang="shell">powershell -NoProfile -ExecutionPolicy Bypass -File scripts/bump-build.ps1 -Increment patch
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/bump-build.ps1 -Increment minor</pre>
-<p>Nach einer expliziten Versionsänderung README, Handbuch und Changelog inhaltlich aktualisieren. Ein Changelog-Eintrag enthält Version, Datum, belegte Änderungen und nötige Update-Schritte. Alle Module und Plugin-Metadaten tragen dieselbe Version.</p>
-<p>GitHub Actions prüft jeden Push auf <code>main</code> unter Linux und Windows. Nach erfolgreichen Builds und erfolgreicher Pages-Veröffentlichung genau diesen Commit mit der vollständigen Version taggen. Erst der Tag-Push erstellt den stabilen Release. JARs und <code>SHA256SUMS.txt</code> nach Veröffentlichung erneut prüfen. Bestehende Versionen und Tags bleiben unverändert.</p>
-<p>Release-Dateien heißen <code>Projekt-Version-Modul.jar</code>, lokale Kopien <code>Projekt-Version-(Modul).jar</code>. Die vollständige Liste steht in <code>scripts/project.json</code>. <code>dist/</code> enthält zusätzlich Release-Text und einen maschinenlesbaren Prüfbericht. Serverinstallation und Neustart sind ein eigener Arbeitsschritt.</p>
-<h2>Gemeinsamen Standard pflegen</h2><p>Änderungen an gemeinsamen Werkzeugen oder der Handbuchoberfläche zuerst in PunishSystem umsetzen. <code>python scripts/sync-standard.py --check</code> prüft die Geschwisterprojekte; <code>--write</code> überträgt die geprüfte Vorlage und erneuert das Prüfsummenmanifest. Plugin-Inhalte, Versionsnummern, Modul-POMs und projektspezifische Handbuchwerkzeuge bleiben dabei erhalten. Jedes Repository lässt sich weiterhin separat mit <code>python scripts/check-standard.py</code> prüfen.</p><h2>Grenzen der automatischen Prüfung</h2>
-<p>Kompilierung, serverfreie Tests und JAR-Prüfungen belegen API-Kompatibilität und geprüfte Regeln. Sie ersetzen keinen Spielertest auf beiden Servervarianten. Vor dem Produktiveinsatz insbesondere Plugin-Abhängigkeiten, vorhandene Daten, Rechte, Neustart und Updatepfade auf einer getrennten Testinstanz prüfen.</p>
-
+<p>Die fertigen JARs, das Quellarchiv und <code>SHA256SUMS.txt</code> liegen danach in <code>dist/</code>. Der Bytecode zielt auf Java 21. Die moderne Paper-Variante braucht trotzdem Java 25, weil der Server das voraussetzt.</p>
+<h2 data-anchor="versionen-und-releases">Eine Version veröffentlichen</h2>
+<p>Ein Build ändert keine Versionsnummer. Für Fehlerkorrekturen und kleine Erweiterungen erhöhen wir Patch, für größere Funktionspakete Minor. Jede Plugin-Reihe behält ihre Hauptnummer. Reine Dokumentations- und Werkzeugpflege braucht keinen Plugin-Release.</p>
+<pre data-lang="shell">powershell -NoProfile -ExecutionPolicy Bypass -File scripts/bump-build.ps1 -Increment patch</pre>
+<p>Danach README, Handbuch und Changelog aktualisieren, vollständig bauen und den Commit nach <code>main</code> pushen. Wenn Build und Pages für diesen Commit erfolgreich sind, genau diesen Stand als <code>vMajor.Minor.Patch</code> taggen. GitHub Actions veröffentlicht die JARs und Prüfsummen. Abschließend die Downloads und ihre Metadaten prüfen. Veröffentlichte Versionen werden nicht nachträglich ersetzt.</p>
+<h2 data-anchor="gemeinsamen-standard-pflegen">Die gemeinsame Vorlage pflegen</h2>
+<p>Werkzeuge und Handbuchoberfläche zuerst in PunishSystem ändern. <code>python scripts/sync-standard.py --check</code> zeigt Abweichungen in der gemeinsamen Ablage; <code>--write</code> überträgt die Vorlage. Plugin-Inhalte und Versionsnummern werden dabei nicht übernommen.</p>
+<h2 data-anchor="grenzen-der-automatischen-pruefung">Was der Build prüft</h2>
+<p>Der Build prüft Quellen, Tests, Handbuchlinks und fertige Archive. Das ist kein Spielertest: Das Zusammenspiel mit deinen Plugins, vorhandenen Welten und Clients muss auf einem getrennten Server geprüft werden. Die Werkzeuge installieren nichts auf einem laufenden Server.</p>
 </section>
 
 <section class="page" id="changelogVersions" data-id="changelog" data-title="Changelog" data-group="Projekt">
 <h1>Changelog</h1><div class="command-tools" role="search" aria-label="Versionen filtern"><label for="changelogFilter">Versionen filtern</label><div class="command-filter-row"><input id="changelogFilter" type="search" placeholder="Name, Stichwort oder Version" autocomplete="off" spellcheck="false" aria-controls="changelogVersions" aria-describedby="changelogFilterHint"><button type="button" id="changelogReset">Zurücksetzen</button></div><p id="changelogFilterHint">Mehrere Wörter grenzen die Treffer ein.</p><p id="changelogCount" role="status"></p></div><p id="changelogEmpty" class="empty" hidden>Keine passenden Treffer. Filter zurücksetzen.</p>
+<h2 data-anchor="v1-1-1">v1.1.1</h2>
+<p><time datetime="2026-11-28">28.11.2026</time> · Stabile Version</p>
+<ul>
+<li>Beschädigte oder unvollständige Namensdateien werden beim Laden abgelehnt. Die Datei und ein zuvor geladener Stand bleiben erhalten.</li>
+<li>Beim Speichern bleibt der vorige Dateistand als <code>fakenames.yml.bak</code> erhalten. Ein fehlgeschlagener Dateiersatz zerstört die letzte gespeicherte Liste nicht.</li>
+<li>Ein fehlerhafter Konfigurations-Reload behält die bisherigen Einstellungen bei.</li>
+<li>Nachrichten und Hilfetexte sind überarbeitet; die Doku enthält die vollständige Befehlssyntax und erklärt die optionalen Namensanzeigen.</li>
+</ul>
+<p><strong>Update:</strong> Die passende JAR bei gestopptem Server ersetzen. <code>config.yml</code> und <code>fakenames.yml</code> vorher sichern. Neue Standardtexte überschreiben keine eigenen Nachrichten in bestehenden Konfigurationen.</p>
 <h2 data-anchor="v1-1-0">v1.1.0</h2>
 <p><time datetime="2026-11-28">28.11.2026</time> · Stabile Version</p>
-<ul><li>Projektstruktur, Agentenregeln, Build-, Versions-, Test- und Veröffentlichungsabläufe an PunishSystem angeglichen.</li><li>Handbuchoberfläche mit Navigation, Suche, Farbschema, Druckansicht und eingebetteten Offline-Schriften vereinheitlicht.</li><li>JAR-Prüfungen für Plugin-Identität, Version, Einstiegsklasse, Java-Bytecode und Plattform sowie SHA-256-Prüfsummen vereinheitlicht.</li><li>Stabile Version mit eigener Hauptnummer; getrennte Paper-JARs für Minecraft 1.21.8 und 26.1.</li><li>Gemeinsamer Kern und Plattformadapter werden zusammen mit identischer Plugin-Version gebaut.</li></ul>
-<h3>Update-Hinweise</h3><p>Genau eine passende Paper-JAR installieren: paper-1.21 für Minecraft 1.21.8 mit Java 21, paper für Minecraft 26.1 mit Java 25. Alte Plugin-JAR entfernen, Datenordner und Welten sichern und regulär neu starten. Keine zweite Variante parallel installieren.</p>
-
+<ul><li>Gemeinsame Namensregeln und getrennte Paper-JARs für Minecraft 1.21.8 und 26.1.</li><li>Stabile Version v1.1.0 mit einheitlichen Build- und Release-Werkzeugen.</li><li>Deutsches Offline-Handbuch mit Suche, Navigation und Druckansicht.</li></ul>
+<p><strong>Update:</strong> Bei gestopptem Server die bisherige JAR durch genau eine passende Variante ersetzen und neu starten. Vorhandene Daten und Konfiguration vorher sichern.</p>
 </section>
 
 <section class="page" data-id="lizenz" data-title="Lizenz" data-group="Projekt">
@@ -1129,12 +1135,22 @@ SOFTWARE.
     var moved = {
       'installation/updates-einspielen': 'betrieb/updates-einspielen',
       'ueberblick/voraussetzungen': 'installation/voraussetzungen',
-      'ueberblick/fuer-wen-ist-diese-dokumentation': 'ueberblick/empfohlene-lesereihenfolge'
+      'ueberblick/fuer-wen-ist-diese-dokumentation': 'ueberblick/empfohlene-lesereihenfolge',
+      'ueberblick/erste-schritte': 'schnellstart',
+      'ueberblick/offline': 'ueberblick/offline-lesen',
+      'betrieb/reload': 'betrieb',
+      'changelog/update-hinweise': 'changelog',
+      'changelog/v4-5-2': 'changelog/v4-5-1'
     };
-    if (moved[id + '/' + anchor]) {
+    var original = byId[id];
+    if (moved[id + '/' + anchor] && (!original || !findAnchor(original.el, anchor))) {
       var destination = moved[id + '/' + anchor];
-      history.replaceState(null, '', '#/' + destination);
-      parts = destination.split('/'); id = parts[0]; anchor = parts[1];
+      var nextParts = destination.split('/');
+      var nextPage = byId[nextParts[0]];
+      if (nextPage && (!nextParts[1] || findAnchor(nextPage.el, nextParts[1]))) {
+        history.replaceState(null, '', '#/' + destination);
+        id = nextParts[0]; anchor = nextParts[1] || '';
+      }
     }
     var p = byId[id];
     if (!p) { p = byId.ueberblick; anchor = ''; }
@@ -1208,6 +1224,7 @@ SOFTWARE.
   function plain(el) {
     var c = el.cloneNode(true);
     $$('.code-head, .chips, .hash, .shot, svg, .crumb, .pager, .page-toc, .command-tools, #commandEmpty, #changelogEmpty, .hero-art, .hero-actions, .cmd-card > header', c).forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); });
+    $$('p, li, td, th, h1, h2, h3, summary, pre', c).forEach(function (n) { n.appendChild(document.createTextNode(' ')); });
     return c.textContent.replace(/\s+/g, ' ').trim();
   }
   function h2Title(ch) {

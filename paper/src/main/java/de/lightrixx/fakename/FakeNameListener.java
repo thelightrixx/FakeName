@@ -40,7 +40,7 @@ public final class FakeNameListener implements Listener {
             FakeNameAnwendung.anwenden(spieler, fake.fakeName());
             event.joinMessage(FakeNameAnwendung.mitFakeNamen(event.joinMessage(), spieler.getName(), fake.fakeName()));
         } catch (Exception e) {
-            LOG.debug("Join-Verarbeitung fuer {} fehlgeschlagen.", spieler.getName(), e);
+            LOG.debug("Join-Verarbeitung für {} fehlgeschlagen.", spieler.getName(), e);
         }
     }
 
@@ -54,7 +54,7 @@ public final class FakeNameListener implements Listener {
                         spieler.getName(), eintrag.get().fakeName()));
             }
         } catch (Exception e) {
-            LOG.debug("Quit-Verarbeitung fuer {} fehlgeschlagen.", spieler.getName(), e);
+            LOG.debug("Quit-Verarbeitung für {} fehlgeschlagen.", spieler.getName(), e);
         }
     }
 
@@ -68,7 +68,7 @@ public final class FakeNameListener implements Listener {
                         spieler.getName(), eintrag.get().fakeName()));
             }
         } catch (Exception e) {
-            LOG.debug("Kick-Verarbeitung fuer {} fehlgeschlagen.", spieler.getName(), e);
+            LOG.debug("Kick-Verarbeitung für {} fehlgeschlagen.", spieler.getName(), e);
         }
     }
 
@@ -82,7 +82,7 @@ public final class FakeNameListener implements Listener {
                         spieler.getName(), eintrag.get().fakeName()));
             }
         } catch (Exception e) {
-            LOG.debug("Tod-Verarbeitung fuer {} fehlgeschlagen.", spieler.getName(), e);
+            LOG.debug("Tod-Verarbeitung für {} fehlgeschlagen.", spieler.getName(), e);
         }
     }
 }

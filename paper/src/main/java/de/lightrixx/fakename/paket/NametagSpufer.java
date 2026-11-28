@@ -82,7 +82,7 @@ public final class NametagSpufer {
                         betrachter.hidePlayer(plugin, ziel);
                     }
                 } catch (Exception e) {
-                    LOG.debug("Spieler konnte fuer Nametag-Refresh nicht versteckt werden.", e);
+                    LOG.debug("Spieler konnte für Nametag-Refresh nicht versteckt werden.", e);
                 }
             }
             plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
@@ -105,7 +105,7 @@ public final class NametagSpufer {
                 }
             }, 2L);
         } catch (Exception e) {
-            LOG.warn("Nametag konnte fuer {} nicht aktualisiert werden.", ziel.getName(), e);
+            LOG.warn("Nametag konnte für {} nicht aktualisiert werden.", ziel.getName(), e);
         }
     }
 
