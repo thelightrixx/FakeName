@@ -1,0 +1,48 @@
+name: FakeName
+version: '${project.version}'
+main: de.lightrixx.fakename.FakeNamePlugin
+api-version: '${api.version}'
+folia-supported: false
+description: Anzeigenamen mit Stern in Chat und TAB; echte Namen bleiben für Befehle gültig.
+authors: [lightrixx]
+softdepend: [PlaceholderAPI, ProtocolLib]
+commands:
+  fakename:
+    description: Fake-Namen setzen, ansehen oder die Konfiguration neu laden.
+    usage: /fakename set <Spieler> <Name> [Dauer] | me <Name> [Dauer] | list [Seite] | info <Spieler> | history <Spieler> | reload
+    aliases: [fname]
+  unfakename:
+    description: Entfernt den Fake-Namen eines Spielers.
+    usage: /fakename clear <Spieler>
+    aliases: [unfname]
+    permission: fakename.clear
+    permission-message: "§8[§6FakeName§8] §cDazu hast du keine Berechtigung."
+permissions:
+  fakename.admin:
+    description: Verwaltungsrechte ohne Schutzumgehung.
+    default: op
+    children:
+      fakename.history: true
+      fakename.list: true
+      fakename.clear: true
+      fakename.set: true
+      fakename.update: true
+      fakename.diagnostics: true
+      fakename.reload: true
+      fakename.version: true
+      fakename.help: true
+  fakename.help: { description: Erlaubte Befehle und ihre Verwendung anzeigen., default: true }
+  fakename.version: { description: Installierte Plugin-Version anzeigen., default: true }
+  fakename.update: { description: Updates prüfen und bestätigt für den nächsten Start vorbereiten., default: op }
+  fakename.self: { description: Eigenen Fake-Namen ändern, wenn die Selbstbedienung aktiviert ist., default: false }
+  fakename.history: { description: Gespeicherte Namensänderungen einsehen., default: op }
+  fakename.diagnostics: { description: Speicher und optionale Anbindungen prüfen., default: op }
+  fakename.reserved.override: { description: Einen für das Team reservierten Namen verwenden., default: false }
+  fakename.set: { description: Fake-Namen setzen., default: op }
+  fakename.clear: { description: Fake-Namen entfernen., default: op }
+  fakename.list: { description: Fake-Namen einsehen (list/info)., default: op }
+  fakename.reload: { description: Konfiguration neu laden., default: op }
+  fakename.exempt: { description: Vor Umbenennung geschützt (nur direkt vergeben)., default: false }
+  fakename.override: { description: Exempt-Schutz umgehen (nur direkt vergeben)., default: false }
+  fakename.*: { description: "Wildcard für die Rechteverwaltung.", default: false }
+website: https://github.com/thelightrixx/FakeName
